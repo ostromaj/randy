@@ -559,7 +559,7 @@ function playItem(inst,loop,btn){const card=document.querySelector('[data-inst="
   const i=idx[p.k],n=all[i],d=60/spd[inst]/n.sb,t=p.next;
   if(n.pos%12===0)click(t,n.pos===0?2:1,.4);
   if(!n.rest){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=pluck(n.m);g.gain.setValueAtTime(n.leg?.22:n.tap?.3:.34,t);g.gain.setTargetAtTime(0,t+(n.vib?1.1:d*.92),.025);s.connect(g);g.connect(filt);s.start(t);s.stop(t+(n.vib?1.35:d+.25));p.srcs.push(s);if(p.srcs.length>64)p.srcs.splice(0,32)}
-  p.timers.push(setTimeout(()=>{pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'));drawHand(inst,i)},Math.max(0,(t-ac.currentTime)*1000)));
+  p.timers.push(setTimeout(()=>{pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'));drawHand(inst,i)},Math.max(0,(t-ac.currentTime)*1000)));p.timers.push(setTimeout(()=>{if(pb===p)drawHand(inst,i,true,true)},Math.max(0,(t+d*.5-ac.currentTime)*1000)));
   if(p.timers.length>200)p.timers.splice(0,100);
   p.next+=d;p.k++}};
  pb.iv=setInterval(pump,25);pump()}
@@ -574,10 +574,11 @@ const neckRO=new ResizeObserver(es=>es.forEach(e=>{const c=e.target.closest('[da
 function showNote(inst,i){const c=document.querySelector('[data-inst="'+inst+'"]'),pre=c.querySelector('pre.tab'),n=CS[inst].ns[i];pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'));drawHand(inst,i);
  if(n&&!n.rest){try{getAC();const t=ac.currentTime+.02,src=ac.createBufferSource(),g=ac.createGain();src.buffer=pluck(n.m);g.gain.setValueAtTime(.34,t);g.gain.setTargetAtTime(0,t+.6,.08);src.connect(g);g.connect(filt);src.start(t);src.stop(t+1.2)}catch(e){}}}
 const FC={1:'#5cb8ff',2:'#6fe08a',3:'#ffc94a',4:'#ff7aa0'},FN={1:'index',2:'middle',3:'ring',4:'pinky'},SN={e:'high e',B:'B',G:'G',D:'D',A:'A',E:'low E'};
-function drawHand(inst,i,quiet){const c=document.querySelector('[data-inst="'+inst+'"]'),st=CS[inst];if(!c||!st||!st.ns.length)return;i=Math.max(0,Math.min(st.ns.length-1,i));
+function drawHand(inst,i,quiet,ant){const c=document.querySelector('[data-inst="'+inst+'"]'),st=CS[inst];if(!c||!st||!st.ns.length)return;i=Math.max(0,Math.min(st.ns.length-1,i));
  let k=i;while(st.ns[k]&&st.ns[k].rest&&k>0)k--;st.cur=i;const n=st.ns[k],svg=c.querySelector('.neck svg');if(!svg||!n)return;
+ let nj=-1;for(let q=1;q<st.ns.length;q++){const z=(k+q)%st.ns.length;if(!st.ns[z].rest){nj=z;break}}const nn=nj>=0?st.ns[nj]:null;
  const W=svg.clientWidth||600,H=192,L=30,Rm=10,top=62,nh=92,bot=top+nh,p=n.p||1;
- let s0=Math.max(0,p-1),nF=Math.max(5,Math.min(15,Math.floor((W-L-Rm)/66)));if(n.tap&&n.fr>s0+nF-1)nF=Math.min(15,n.fr-s0+1);if(s0+nF>24)s0=Math.max(0,24-nF);const fw=(W-L-Rm)/nF,X=f=>L+(f-s0)*fw,NX=f=>f===0?L-11:X(f)-fw*.4,sy=k=>top+9+k*((nh-18)/5),SY=s=>sy(S.indexOf(s));
+ let s0=Math.max(0,Math.min(p,nn&&nn.fr>0&&!nn.tap?nn.p:p)-1),nF=Math.max(5,Math.min(15,Math.floor((W-L-Rm)/66)));const far=Math.max(n.fr||0,nn?nn.fr||0:0);if(far>s0+nF-1)nF=Math.min(15,far-s0+1);if(s0+nF>24)s0=Math.max(0,24-nF);const fw=(W-L-Rm)/nF,X=f=>L+(f-s0)*fw,NX=f=>f===0?L-11:X(f)-fw*.4,sy=k=>top+9+k*((nh-18)/5),SY=s=>sy(S.indexOf(s));
  let o='<defs><linearGradient id="wd'+inst+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2416"/><stop offset="1" stop-color="#22140c"/></linearGradient><linearGradient id="sk'+inst+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c3a0"/><stop offset="1" stop-color="#d9946c"/></linearGradient></defs>';
  // thumb peeks out behind the neck on the low E side
  {const tx=X(p)+fw*.25,tw=Math.min(24,fw*.5);o+='<path d="M'+(tx-tw)+' '+(bot-6)+'Q'+(tx-tw)+' '+(bot+16)+' '+tx+' '+(bot+16)+'Q'+(tx+tw)+' '+(bot+16)+' '+(tx+tw)+' '+(bot-6)+'Z" fill="url(#sk'+inst+')" stroke="#a9673f" stroke-width=".8"/><rect x="'+(tx-tw*.45)+'" y="'+(bot+3)+'" width="'+(tw*.9)+'" height="10" rx="5" fill="#f8e1d4" stroke="#b9764f" stroke-width=".7"/>'}
@@ -590,10 +591,10 @@ function drawHand(inst,i,quiet){const c=document.querySelector('[data-inst="'+in
  o+='<defs><linearGradient id="fg'+inst+'" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#c47f57"/><stop offset=".4" stop-color="#f4c9a6"/><stop offset=".6" stop-color="#efbb94"/><stop offset="1" stop-color="#bd7a53"/></linearGradient><radialGradient id="sh'+inst+'"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>';
  const fing=(j,on)=>{const w0=wb(j),w1=w0*.84,r=w1/2,xt=on?NX(n.fr):fx(j)+(j-2.5)*1.5,xb=on?(fx(j)*.6+xt*.4):fx(j),yb=pb0-4,yt=on?SY(n.s)-r*.55:top-4+[0,0,4,2,-3][j];let g='';
   if(on)g+='<ellipse cx="'+xt+'" cy="'+(yt+r*.9)+'" rx="'+(w1*.9)+'" ry="'+(r*.75)+'" fill="url(#sh'+inst+')"/>';
-  g+='<path d="M'+(xb-w0/2)+' '+yb+'L'+(xt-r)+' '+yt+'A'+r+' '+r+' 0 0 0 '+(xt+r)+' '+yt+'L'+(xb+w0/2)+' '+yb+'Z" fill="url(#fg'+inst+')" stroke="#a9673f" stroke-width=".8"/>';
+  g+='<path d="M'+(xb-w0/2)+' '+yb+'L'+(xt-r)+' '+yt+'A'+r+' '+r+' 0 0 0 '+(xt+r)+' '+yt+'L'+(xb+w0/2)+' '+yb+'Z" fill="url(#fg'+inst+')" fill-opacity="'+(on?.55:.38)+'" stroke="#a9673f" stroke-opacity=".7" stroke-width=".8"/>';
   const len=yt-yb;if(len>30)[.38,.68].forEach(t=>{const cx=xb+(xt-xb)*t,cy=yb+len*t,hw=(w0+(w1-w0)*t)*.36;g+='<path d="M'+(cx-hw)+' '+cy+'q'+hw+' 3 '+(hw*2)+' 0" stroke="#9a5b38" stroke-width="1" fill="none" opacity=".55"/>'});
   const nw=w1*.68,nh=Math.max(10,w1*.9),ny=yt-nh*.55;
-  g+='<g'+(on&&!quiet?' class="tip"':'')+'><rect x="'+(xt-nw/2)+'" y="'+ny+'" width="'+nw+'" height="'+nh+'" rx="'+(nw*.45)+'" fill="#f8e1d4" stroke="#b9764f" stroke-width=".8"/><rect x="'+(xt-nw/2)+'" y="'+ny+'" width="'+nw+'" height="'+nh+'" rx="'+(nw*.45)+'" fill="'+FC[j]+'" opacity="'+(on?1:.6)+'"/>'+(on?'<rect x="'+(xt-nw/2-2)+'" y="'+(ny-2)+'" width="'+(nw+4)+'" height="'+(nh+4)+'" rx="'+(nw*.5+2)+'" fill="none" stroke="#fff" stroke-width="2"/>':'')+'<rect x="'+(xt-nw*.25)+'" y="'+(ny+1.5)+'" width="'+(nw*.22)+'" height="'+(nh*.45)+'" rx="'+(nw*.11)+'" fill="#fff" opacity=".45"/><text x="'+xt+'" y="'+(ny+nh*.5+4)+'" text-anchor="middle" font-size="'+Math.min(12,Math.max(9,nw*.85))+'" font-weight="800" fill="#14040a">'+j+'</text></g>';
+  g+='<g'+(on&&!quiet?' class="tip"':'')+'><rect x="'+(xt-nw/2)+'" y="'+ny+'" width="'+nw+'" height="'+nh+'" rx="'+(nw*.45)+'" fill="#f8e1d4" fill-opacity="'+(on?1:.55)+'" stroke="#b9764f" stroke-width=".8"/><rect x="'+(xt-nw/2)+'" y="'+ny+'" width="'+nw+'" height="'+nh+'" rx="'+(nw*.45)+'" fill="'+FC[j]+'" opacity="'+(on?1:.5)+'"/>'+(on?'<rect x="'+(xt-nw/2-2)+'" y="'+(ny-2)+'" width="'+(nw+4)+'" height="'+(nh+4)+'" rx="'+(nw*.5+2)+'" fill="none" stroke="#fff" stroke-width="2"/>':'')+'<rect x="'+(xt-nw*.25)+'" y="'+(ny+1.5)+'" width="'+(nw*.22)+'" height="'+(nh*.45)+'" rx="'+(nw*.11)+'" fill="#fff" opacity=".45"/><text x="'+xt+'" y="'+(ny+nh*.5+4)+'" text-anchor="middle" font-size="'+Math.min(12,Math.max(9,nw*.85))+'" font-weight="800" fill="#14040a">'+j+'</text></g>';
   return g};
  o+='<g opacity="'+(n.rest?.55:1)+'">';
  for(let j=1;j<=4;j++)if(j!==pressed)o+=fing(j,false);
@@ -601,15 +602,20 @@ function drawHand(inst,i,quiet){const c=document.querySelector('[data-inst="'+in
  const lx=fx(1)-wb(1)*.95,rx=fx(4)+wb(4)*1.1;let pp='M'+lx+' -40L'+(lx-3)+' '+(pb0-8);
  for(let j=1;j<=4;j++){const w=wb(j);pp+='L'+(fx(j)-w*.62)+' '+(pb0-4)+'Q'+fx(j)+' '+(pb0+5)+' '+(fx(j)+w*.62)+' '+(pb0-4)}
  pp+='L'+(rx+2)+' '+(pb0-10)+'L'+rx+' -40Z';
- o+='<path d="'+pp+'" fill="url(#sk'+inst+')" stroke="#a9673f" stroke-width=".8"/>';
+ o+='<path d="'+pp+'" fill="url(#sk'+inst+')" fill-opacity=".45" stroke="#a9673f" stroke-opacity=".6" stroke-width=".8"/>';
  for(let j=1;j<=4;j++)o+='<path d="M'+(fx(j)-wb(j)*.3)+' '+(pb0-3)+'q'+(wb(j)*.3)+' 3 '+(wb(j)*.6)+' 0" stroke="#9a5b38" stroke-width="1" fill="none" opacity=".45"/>';
  if(pressed)o+=fing(pressed,true);
  o+='</g>';
+ if(nn&&!(nn.s===n.s&&nn.f===n.f&&!n.rest)){const gc=nn.tap?'#ff4057':nn.fr===0?'#ffffff':(FC[+nn.fg]||'#fff'),gx=nn.fr===0?L-11:NX(nn.fr),gy=SY(nn.s),gl=nn.tap?'T':nn.fr===0?'0':nn.fg;
+  o+='<g opacity="'+(ant?1:.75)+'">';
+  if(ant&&!nn.tap&&nn.fr>0){const sx=NX((nn.p||p)+ +nn.fg-1),w=wb(+nn.fg||2)*.8;o+='<path d="M'+(sx-w/2)+' '+(pb0-4)+'L'+(gx-w*.42)+' '+(gy-8)+'A'+(w*.42)+' '+(w*.42)+' 0 0 0 '+(gx+w*.42)+' '+(gy-8)+'L'+(sx+w/2)+' '+(pb0-4)+'Z" fill="'+gc+'" fill-opacity=".22" stroke="'+gc+'" stroke-dasharray="4 3" stroke-width="1.5"/>'}
+  o+='<circle cx="'+gx+'" cy="'+gy+'" r="11" fill="#0b0b0b" fill-opacity=".55" stroke="'+gc+'" stroke-width="2.5" stroke-dasharray="4 3"/><text x="'+gx+'" y="'+(gy+4)+'" text-anchor="middle" font-size="12" font-weight="800" fill="'+gc+'">'+gl+'</text><text x="'+gx+'" y="'+(gy+26)+'" text-anchor="middle" font-size="10" font-weight="700" fill="'+gc+'" paint-order="stroke" stroke="#0b0b0b" stroke-width="3">next</text></g>'}
  if(!n.rest&&n.fr===0)o+='<g'+(quiet?'':' class="tip"')+'><circle cx="'+(L-11)+'" cy="'+SY(n.s)+'" r="9" fill="#0b0b0b" stroke="#fff" stroke-width="2"/><text x="'+(L-11)+'" y="'+(SY(n.s)+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">0</text></g>';
  if(n.tap){const x=NX(n.fr),y=SY(n.s);o+='<g'+(quiet?'':' class="tip"')+'><path d="M'+(x-11)+' '+(y-30)+'h22l-11 20z" fill="#ff4057"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="#ff4057" stroke="#fff" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">T</text></g>'}
  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=o;
  const info=n.rest?'Rest':n.tap?'Tap '+SN[n.s]+' string, fret '+n.fr+' with the pick edge. Fretting hand stays at fret '+p+'.':n.fr===0?'Open '+SN[n.s]+' string. Hand stays at fret '+p+'.':'Finger '+n.fg+' ('+FN[n.fg]+') on the '+SN[n.s]+' string, fret '+n.fr+(n.leg?' (hammer/pull, no pick)':'')+'. Index sits at fret '+p+'.';
- c.querySelector('.nk-info').textContent=info}
+ const nxt=nn&&nn!==n?(nn.tap?' Next: tap fret '+nn.fr+'.':nn.fr===0?' Next: open '+SN[nn.s]+'.':' Next: finger '+nn.fg+', '+SN[nn.s]+' fret '+nn.fr+(nn.p!==p?' (shift so your index is at fret '+nn.p+')':'')+'.'):'';
+ c.querySelector('.nk-info').textContent=info+nxt}
 $('#exList').innerHTML=EX.map((x,i)=>card(x,'lib-'+x.id,phaseOf(x.id)+'<span>Drill '+(i+1)+'</span>','lib-'+x.id)).join('');
 $('#etudeBox').innerHTML='<div data-inst="et" data-drill="etude">'+panel(ETUDE)+'</div>';
 $('#spots').innerHTML=SOLOS.map(s=>{const x=s.lick;return '<article class="spot" id="sp-'+s.id+'"><div><h3>'+esc(s.song)+'</h3><div class="chips">'+s.chips.map(c=>'<span>'+esc(c)+'</span>').join('')+'</div><b>What\'s inside the solo</b><ul>'+s.inside.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul><div class="prep"><b>Get ready with:</b>'+s.prep.map(id=>'<a href="#lib-'+id+'">Drill '+dname(id)+'</a>').join('')+'</div><div class="real"><a href="'+s.tab.url+'" target="_blank" rel="noopener">'+esc(s.tab.label)+' ↗</a><a class="alt" href="'+s.book.url+'" target="_blank" rel="noopener">'+esc(s.book.label)+' ↗</a></div></div><div data-inst="sp-'+s.id+'" data-drill="'+x.id+'"><p class="lk">In the style of '+esc(s.song)+'</p><p class="lkh">'+esc(x.name)+'</p><p>'+x.why+'</p><ul>'+x.how.map(h=>'<li>'+h+'</li>').join('')+'</ul>'+panel(x)+'</div></article>'}).join('');
