@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhoads Picking Lab</title>
+<meta name="claude:search" content="A 30-day, 10-minutes-a-day guitar course for faster alternate picking aimed at 80s metal rock solos: tremolo bursts, pentatonic triplets, pull-off sextuplets, open-string pull-offs, trills and chromatic runs, all as original tab. Each drill plays back with a plucked-string synth and highlights the tab as it goes. Includes a metronome, a daily checklist with streak, a speed ladder and curated lesson links, on a black-and-white polka-dot stage look with a metal display font.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Archivo+Black&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE loud hobby page, tidy underneath: an 80s metal tour programme that doubles as a practice book
+   IDEA black-and-white polka-dot stage backdrop, gig-poster lettering, the tab sheet taped to the amp
+   PICTURE the live metronome and today's 10-minute set list sit on solid plates over the dots
+   COLOUR stage black, bone white dots, one hot crimson; white or near-black pages below
+   TYPE Metal Mania display + Archivo text, Archivo Black numbers, JetBrains Mono tab
+   LAYOUT title plate across the top; metronome left, today's set right; phone: title, metronome, today */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0d0d);--ink:light-dark(#141212,#f1ede6);--soft:light-dark(#625b58,#b3aba5);--line:light-dark(#e4dfda,#2a2626);--card:light-dark(#f7f5f2,#161414);--acc:light-dark(#c8102e,#ff4057);--stage:#0a0a0a;--bone:#f3efe6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Metal Mania","Archivo Black",Impact,serif;font-weight:400;line-height:1.05;letter-spacing:.01em;text-wrap:balance;margin:0}
+h3{font:700 19px/1.2 Archivo,sans-serif;margin:0 0 6px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dots{background-color:var(--stage);background-image:radial-gradient(circle,var(--bone) 0 9px,transparent 9.5px),radial-gradient(circle,var(--bone) 0 9px,transparent 9.5px);background-size:56px 56px;background-position:0 0,28px 28px}
+pre,.scroll{overflow-x:auto}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{color:var(--bone)}
+.plate{background:var(--stage);border:2px solid var(--bone);border-radius:18px;padding:clamp(16px,2.2vw,24px)}
+.title{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;margin-bottom:18px}
+.title h1{font-size:clamp(44px,7vw,84px);color:#fff}
+.title p{margin:0;max-width:46ch;color:#ddd6cc}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.met{display:grid;gap:14px;align-content:start}
+.readout{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.bpm{font:400 clamp(76px,11vw,120px)/.85 "Archivo Black",Impact,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.unit{font-weight:700;color:#ff8a99}
+.nps{margin-left:auto;text-align:right;color:#cfc7bd;font-size:14px}
+.nps b{display:block;font:400 30px/1 "Archivo Black",sans-serif;color:var(--bone);white-space:nowrap}
+.lights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lights i{height:24px;border-radius:12px;background:#2a2626;transition:background .06s}
+.lights i.on{background:#ff4057;box-shadow:0 0 16px #ff4057}
+.lights i.on.first{background:#fff;box-shadow:0 0 16px #fff}
+input[type=range]{width:100%;accent-color:#ff4057;height:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hero button{background:#1c1a1a;border-color:#4a4444;color:var(--bone)}
+.hero button[aria-pressed=true]{background:#ff4057;border-color:#ff4057;color:#14040a}
+#play{background:var(--bone);color:#111;min-width:120px;font-size:18px}
+.msg{font-size:14px;color:#ff9fac;min-height:1.2em;margin:0}
+.today h2{font-size:34px;color:#fff}
+.wk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 12px;color:#cfc7bd;font-size:14px}
+.wk select{min-height:44px;border-radius:10px;background:#1c1a1a;color:var(--bone);border:1px solid #4a4444;padding:0 10px}
+.set{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.set label{display:grid;grid-template-columns:28px 4.2em minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border:1px solid #3a3434;border-radius:12px;cursor:pointer}
+.set input{width:24px;height:24px;accent-color:#ff4057}
+.set b{font:400 22px/1 "Archivo Black",sans-serif;color:#ff8a99;white-space:nowrap}
+.set span{color:#eee8de}
+.set input:checked~span{text-decoration:line-through;color:#8e8680}
+.streak{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.streak strong{font:400 44px/1 "Archivo Black",sans-serif;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;flex:1;min-width:180px}
+.grid i{aspect-ratio:1;border-radius:50%;background:#2a2626}
+.grid i.half{background:#7a2a36}.grid i.full{background:var(--bone)}.grid i.now{outline:2px solid #ff4057;outline-offset:1px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:8px;border:1px solid var(--line)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+</style>
+<header class="hero band dots">
+ <div class="wrap">
+  <div class="plate title">
+   <h1>Rhoads Picking Lab</h1>
+   <p>Ten minutes a day for 30 days. Faster, cleaner picking for big 80s rock solos. Every drill plays back so you hear it before you play it.</p>
+  </div>
+  <div class="top">
+   <section class="plate met" aria-label="Metronome">
+    <div class="readout">
+     <div><div class="bpm" id="bpmNum">100</div><div class="unit">BPM</div></div>
+     <div class="nps">notes per second<b id="nps">6.7</b><span id="subName">16ths</span></div>
+    </div>
+    <div class="lights" id="lights"><i></i><i></i><i></i><i></i></div>
+    <input type="range" id="bpm" min="40" max="240" value="100" aria-label="Tempo in BPM">
+    <div class="row">
+     <button id="play">Start</button>
+     <button data-step="-5">−5</button><button data-step="-1">−1</button><button data-step="1">+1</button><button data-step="5">+5</button>
+     <button id="tap">Tap</button>
+    </div>
+    <div class="row" id="subs" role="group" aria-label="Clicks per beat"></div>
+    <p class="msg" id="msg">White light is beat one. Each tab below has its own playback speed.</p>
+   </section>
+   <section class="plate today" aria-label="Today's session">
+    <h2>Today's set</h2>
+    <div class="wk"><label for="dayHero">Lesson</label><select id="dayHero" data-day></select><span id="focus"></span></div>
+    <ul class="set" id="set"></ul>
+    <a class="open" href="#lesson">Open today's lesson ↓</a>
+    <div class="streak"><div><strong id="streak">0</strong><div style="font-size:14px;color:#cfc7bd">day streak</div></div><div class="grid" id="grid" aria-label="Last 30 days"></div></div>
+   </section>
+  </div>
+ </div>
+</header>
+<nav class="nav" aria-label="Sections">
+ <a href="#lesson">Lesson</a><a href="#solos">Solos</a><a href="#method">Method</a><a href="#unplugged">Unplugged</a><a href="#plan">30 days</a><a href="#library">All drills</a><a href="#ladder-sec">Speed ladder</a><a href="#floyd">Whammy</a><a href="#etude">Étude</a><a href="#watch">Watch</a>
+</nav>
+
+<style>
+.open{display:inline-block;margin-top:12px;color:#ff8a99;font-weight:700;text-decoration:none;padding:10px 0}
+#lesson{background:var(--card);border-bottom:1px solid var(--line)}
+.lhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.lhead h2{margin:0}
+.picker{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.picker select{min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0 12px;font-weight:700;font-size:17px;max-width:100%}
+.dtip{margin:16px 0 0;padding:14px 16px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 12px 12px 0;max-width:80ch}
+.dtip b{display:block;margin-bottom:2px}
+.block{margin-top:22px}
+.block>.bh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.block>.bh b{font:400 26px/1 "Archivo Black",sans-serif;color:var(--acc);white-space:nowrap}
+.block>.bh span{font-weight:700;font-size:17px}
+.block .ex{margin-top:10px}
+.dnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+</style>
+<style>
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:16px}
+.qs div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.qs div>b:first-child{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;margin-right:8px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+.tg{display:inline-flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
+.tg input{width:20px;height:20px;accent-color:var(--acc)}
+.tg button{min-width:44px;padding:0}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend-box{flex-basis:100%;font-size:15px}
+.legend-box summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.legend-box p{margin:4px 0 0;max-width:80ch;color:var(--soft)}
+.bonus{margin-top:24px}
+.bonus a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;text-decoration:none;color:var(--bone);background:var(--stage);border-radius:14px;padding:16px 18px}
+.bonus small{color:#ff8a99;font-weight:700}
+.bonus strong{font:400 26px/1.1 "Metal Mania",serif;color:#fff}
+.bonus span{grid-column:1;color:#cfc7bd;font-size:15px}
+.bonus em{grid-row:1/4;grid-column:2;font-style:normal;font-weight:700;border:1px solid #4a4444;border-radius:10px;padding:10px 14px;white-space:nowrap}
+.block.now .ex{outline:3px solid var(--acc);outline-offset:3px}
+#sessBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:none;gap:10px;align-items:center;background:var(--stage);color:var(--bone);border:2px solid var(--bone);border-radius:16px;padding:8px 8px 8px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);width:min(560px,calc(100% - 24px))}
+#sessBar.on{display:flex}
+#sessBar b{font:400 26px/1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sessBar span{flex:1;font-size:14px;color:#ddd6cc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sessBar button{background:#1c1a1a;color:var(--bone);border-color:#4a4444}
+body.tab0 pre.tab{font-size:12.5px}body.tab2 pre.tab{font-size:18px}
+pre.tab .cr{color:#8f8780}pre.tab .pr{color:#ff8a99}
+</style>
+<section class="band" id="lesson">
+ <div class="wrap">
+  <div class="lhead">
+   <h2 id="ltitle">Day 1 of 30</h2>
+   <div class="picker"><button id="prevDay" aria-label="Previous day">←</button><label for="dayPick" class="legend" style="position:absolute;left:-9999px">Choose a lesson day</label><select id="dayPick" data-day></select><button id="nextDay" aria-label="Next day">→</button></div>
+  </div>
+  <div class="qs">
+   <div><b>1</b>Hit <b>Start session</b>. It times each block and tells you when to switch.</div>
+   <div><b>2</b>Press <b>Listen</b> before you play. Hearing it first is half the work.</div>
+   <div><b>3</b>Stuck on one spot? Pick that bar in <b>Loop</b> and slow it down.</div>
+  </div>
+  <div class="tools">
+   <button class="go" id="sessBtn">Start 10-min session</button>
+   <label class="tg"><input type="checkbox" id="countIn"> Count-in before playback</label>
+   <span class="tg">Tab size <button data-size="0" aria-label="Small tab">S</button><button data-size="1" aria-label="Medium tab">M</button><button data-size="2" aria-label="Large tab">L</button></span>
+   <details class="legend-box"><summary>How to read the tab</summary><p>Six lines are the strings, high e on top. Numbers are frets. Under each note, the first row counts the beat (1 e &amp; a for 16ths, 1 &amp; a for triplets) and the second shows the pick stroke: ↓ down, ↑ up, T tap with the pick edge, blank means hammer-on or pull-off. h = hammer-on, p = pull-off, t = tap and pull off, ~ = vibrato, &lt;12&gt; = harmonic. Keys: <b>space</b> plays or stops the last tab you used, <b>↑ ↓</b> change its speed by 5.</p></details>
+  </div>
+  <div class="dtip" id="dtip"></div>
+  <div id="blocks"></div>
+  <div class="bonus" id="bonus"></div>
+  <div class="dnav"><button id="prevDay2">← Previous day</button><button class="go" id="nextDay2">Next day →</button></div>
+ </div>
+</section>
+
+<div id="sessBar" role="status" aria-live="polite"><b id="sessTime">2:00</b><span id="sessTxt">Warm-up</span><button id="sessPause">Pause</button><button id="sessSkip">Next</button><button id="sessStop" aria-label="End session">✕</button></div>
+
+<style>
+#solos{color:var(--bone)}
+#solos .intro{background:var(--stage);border:2px solid var(--bone);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+#solos .intro h2{color:#fff}
+#solos .intro p{color:#ddd6cc;max-width:78ch;margin:0}
+.spot{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(16px,2.4vw,26px);margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px 28px;border:2px solid var(--stage)}
+@media(max-width:900px){.spot{grid-template-columns:minmax(0,1fr)}}
+.spot h3{font:400 clamp(30px,3.4vw,40px)/1.05 "Metal Mania",serif;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--card);white-space:nowrap}
+.spot ul{margin:8px 0;padding-left:1.1em}.spot li{margin-bottom:5px}
+.prep{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:10px 0}
+.prep a{color:var(--acc);font-weight:700;text-decoration:none;border:1px solid var(--acc);border-radius:8px;padding:8px 10px}
+.real{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.real a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--stage);color:#fff}
+.real a.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lk{font-size:13px;font-weight:700;color:var(--acc);margin:0 0 4px}
+.lkh{font:400 22px/1.1 "Archivo Black",sans-serif;margin:0 0 8px}
+</style>
+<section class="band dots" id="solos">
+ <div class="wrap">
+  <div class="intro">
+   <h2>Solo spotlights</h2>
+   <p>The real solos, broken down: key, tuning, what's inside, and which drills get your hands ready. Each one has an original lick in that style you can play back here. When you're ready for the real thing, the red buttons open licensed tab of his actual solo on Songsterr, which plays along with the recording. Some songs are on Diary of a Madman, which was tuned down a half step. Tune down to play along.</p>
+  </div>
+  <div id="spots"></div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px 44px}
+.band h2{font-size:clamp(34px,4.4vw,50px);margin-bottom:14px}
+.rule{border-left:4px solid var(--acc);padding:2px 0 2px 14px;margin:0 0 18px}
+.rule p{margin:0}
+.steps{padding-left:1.2em;margin:0}
+.steps li{margin-bottom:9px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+</style>
+<section class="band" id="method">
+ <div class="wrap two">
+  <div>
+   <h2>Find the fast motion first</h2>
+   <p>The usual advice is to start slow and creep the metronome up. The catch is that a slow picking motion often isn't the one that works fast, so you can spend months polishing a motion that hits a wall. This course follows the speed-burst approach that picking researchers like Troy Grady push: touch the target speed in tiny bursts early, find the motion that feels smooth there, then clean it up.</p>
+   <p>Randy taught his own students something similar. For the picking hand he had them do lots of double picking, and he drilled scales in three-note groups up and down the neck. Both are in this course.</p>
+  </div>
+  <div>
+   <div class="rule"><h3>1. Burst</h3><p>Metronome 15 to 25 BPM above your clean speed. Play one beat of the pattern, stop, breathe, repeat. Sloppy is fine. You're hunting for the motion that feels smooth when fast.</p></div>
+   <div class="rule"><h3>2. Clean</h3><p>Drop to the fastest tempo where every note is even. When you get 4 clean reps in a row, go up 5 BPM.</p></div>
+   <div class="rule"><h3>3. Log</h3><p>Write down your best clean tempo. Small numbers add up: +5 BPM every few days is +40 by day 30.</p></div>
+   <p><b>Smooth beats relaxed.</b> If your forearm burns, your tone turns buzzy or your shoulder rises, stop the drill. Tension is a symptom: it means the motion is wrong, not that you need to try harder.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="unplugged" style="background:var(--card);border-block:1px solid var(--line)">
+ <div class="wrap two">
+  <div>
+   <h2>Practicing unplugged</h2>
+   <p>Unplugged practice is fine, and 10 minutes unplugged beats zero minutes plugged in. It even helps in one way: with no distortion covering things up, you hear every note where your hands fall out of sync.</p>
+  </div>
+  <ol class="steps">
+   <li><b>Don't dig in.</b> The biggest unplugged trap is picking hard to get volume. That builds a heavy attack that slows you down. Pick as lightly as you would through a loud amp.</li>
+   <li><b>Light strings help.</b> Randy used a light .009–.042 set on Blizzard of Ozz. If you're on 10s or heavier, 9s make speed work easier.</li>
+   <li><b>Mute everything.</b> Unplugged, the strings you aren't playing still ring. Palm lightly on the low strings, fretting fingers resting on the high ones.</li>
+   <li><b>Plug in once a week.</b> Distortion exposes sloppiness that unplugged hides, especially open strings ringing. A cheap headphone amp that plugs straight into the guitar works.</li>
+  </ol>
+ </div>
+</section>
+
+<style>
+.plan{width:100%;border-collapse:collapse;font-size:15px}
+.plan th,.plan td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{color:var(--soft)}
+.plan td:first-child{font-family:"Archivo Black",sans-serif;white-space:nowrap}
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:22px}
+.day div{border:1px solid var(--line);border-radius:12px;padding:12px}
+.day b{display:block;font:400 26px/1 "Archivo Black",sans-serif;color:var(--acc);white-space:nowrap}
+@media(max-width:600px){.plan{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);font-family:Archivo,sans-serif;font-weight:700;flex:none;text-align:left}}
+</style>
+<section class="band" id="plan">
+ <div class="wrap">
+  <h2>The 30-day plan</h2>
+  <p>Built around clean 16ths at about 100–110 BPM to start. Eight short phases, each ending in a test day. If a phase's goal isn't close, repeat its days. That's normal, not failing.</p>
+  <div class="scroll"><table class="plan stack"><thead><tr><th>Days</th><th>Focus</th><th>Drills</th><th>Goal</th></tr></thead><tbody id="planBody"></tbody></table></div>
+  <div class="day" aria-label="Every session">
+   <div><b>2 min</b>Burst warm-up: drill 1 or 2</div>
+   <div><b>6 min</b>This week's drill: burst, clean, burst, clean</div>
+   <div><b>2 min</b>Étude bars or an old drill, then log your tempo</div>
+  </div>
+ </div>
+</section>
+
+<style>
+#drills{background:var(--card);border-top:1px solid var(--line)}
+.ex{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px);margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px 28px}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}}
+.ex h3{font:400 24px/1.1 "Archivo Black",sans-serif}
+.tag{display:inline-flex;gap:8px;font-size:13px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.ex ul{margin:8px 0 0;padding-left:1.1em}
+.ex li{margin-bottom:5px}
+.meta{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--soft)}
+.meta b{color:var(--ink);white-space:nowrap}
+pre.tab{margin:0;background:#0b0b0b;color:#efe9df;border-radius:12px;padding:16px;font:500 14px/1.45 "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0;border:2px solid #0b0b0b}
+pre.tab .hit{background:#ff4057;color:#14040a;border-radius:3px}
+#library summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;min-height:44px}
+#library summary::-webkit-details-marker{display:none}
+#library summary::after{content:"Show";font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+#library details[open] summary::after{content:"Hide"}
+.spd{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.spd .top2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.spd output{font:400 30px/1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spd small{color:var(--soft);font-size:13px;white-space:nowrap}
+.spd input[type=range]{accent-color:var(--acc)}
+.spd .row button{min-width:44px;padding:0 10px}
+.spd label.cl{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px;cursor:pointer}
+.spd label.cl input{width:20px;height:20px;accent-color:var(--acc)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.ctl input{width:6.5em;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.go{background:var(--acc);color:#fff;border-color:var(--acc)}
+.go[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.hist{font-size:13px;color:var(--soft);margin-top:6px}
+.legend{font-size:14px;color:var(--soft)}
+</style>
+<section class="band" id="library">
+ <div class="wrap">
+  <details>
+   <summary><h2 style="display:inline">All drills</h2></summary>
+   <p class="legend">Every drill in one place, for review days or when you want to skip ahead.</p>
+   <div id="exList"></div>
+  </details>
+ </div>
+</section>
+
+<style>
+.rung{display:grid;grid-template-columns:minmax(7em,12em) minmax(0,1fr) 5.4em;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.rung span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:8px}
+.rung em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<section class="band" id="ladder-sec">
+ <div class="wrap">
+  <h2>Speed ladder</h2>
+  <p>Best clean tempo on each drill, from start to goal. Faded bars haven't been logged yet. Your log stays in this browser on this device.</p>
+  <div id="ladder"></div>
+ </div>
+</section>
+
+<style>
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.fl div{border-top:4px solid var(--acc);padding-top:10px}
+</style>
+<section class="band" id="floyd" style="background:var(--card);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Whammy moves for your Floyd</h2>
+  <p>Randy finished breaks with bar dives. These work on any locking tremolo, and they're quiet enough to practice unplugged.</p>
+  <div class="fl">
+   <div><h3>Dive bomb</h3><p>Ring a 5th-fret harmonic on the G string, push the bar slowly down until it growls, then bring it up slower than you went down.</p></div>
+   <div><h3>Bar vibrato</h3><p>On a long note, pump the bar a quarter-step in time with 8ths on the metronome so it sounds deliberate rather than seasick.</p></div>
+   <div><h3>Scoop</h3><p>Press the bar down a little, pick the first note of a run, and let it rise to pitch as you take off.</p></div>
+   <div><h3>Keep it in tune</h3><p>After dives, tune with the fine tuners only. If it keeps coming back flat, stretch the strings more or tighten the spring claw a quarter turn.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#etude{color:var(--bone)}
+#etude .plate p{color:#ddd6cc;max-width:72ch}
+#etude .spd{background:#161414;border-color:#3a3434;color:var(--bone)}
+#etude .spd small,#etude .hist{color:#b3aba5}
+#etude .ctl button:not(.go){background:#1c1a1a;color:var(--bone);border-color:#4a4444}
+#etude .ctl input{background:#161414;color:var(--bone);border-color:#4a4444}
+#etude h2{color:#fff}
+</style>
+<section class="band dots" id="etude">
+ <div class="wrap plate">
+  <h2>Étude: Polka Dot Express</h2>
+  <p>Seven bars that chain the course into one solo in A minor: a tremolo opener (bar 1), pentatonic triplets (2), pull-off sextuplets (3), open-string pull-offs (4), a chromatic slide down (5), then a trill that lands on a high A with wide vibrato. The subdivision changes bar to bar, which is the real skill. Start at 70 and work toward 110.</p>
+  <div id="etudeBox"></div>
+ </div>
+</section>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.vid{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.vid:hover{border-color:var(--acc)}
+.vid small{display:block;color:var(--acc);font-weight:700;margin-bottom:4px}
+.vid p{margin:6px 0 0;color:var(--soft);font-size:15px}
+footer{padding:24px max(5vw,16px);font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>Watch and read next</h2>
+  <p>Handpicked lessons that pair with this course. They open in a new tab.</p>
+  <div class="vids">
+   <a class="vid" href="https://youtu.be/RPVpw2seK9E" target="_blank" rel="noopener"><small>Video · Cracking the Code</small><h3>Don't "work up" to picking speed. Start with it.</h3><p>Troy Grady on why burst practice finds the fast motion. Watch this on day 1.</p></a>
+   <a class="vid" href="https://youtu.be/b0eGnGCAbMo" target="_blank" rel="noopener"><small>Video · Sweetwater</small><h3>8 iconic Randy Rhoads licks</h3><p>Rhoads-inspired licks with trills, pick tapping and blues-scale runs, played slowly then up to speed. Good for days 21–30.</p></a>
+   <a class="vid" href="https://youtu.be/TqVR2QKn-6Y" target="_blank" rel="noopener"><small>Video · Guitar World</small><h3>Andy Aledort on "I Don't Know"</h3><p>An in-depth lesson on one of his big rock solos: pick tapping, bends and trills in context.</p></a>
+   <a class="vid" href="https://www.guitarworld.com/lessons/complete-randy-rhoads-guitar-clinic-february-1982" target="_blank" rel="noopener"><small>Article · Guitar World</small><h3>Randy's own 1982 clinic</h3><p>Transcript of a clinic he gave weeks before he died: his warm-up finger exercises, tapping and the Crazy Train solo, in his own words.</p></a>
+   <a class="vid" href="https://www.premierguitar.com/lessons/beginner/speed-burst-guitar" target="_blank" rel="noopener"><small>Article · Premier Guitar</small><h3>Can speed bursts help your chops?</h3><p>Burst workouts with playable examples, plus the +5 BPM and four-clean-reps rule this course uses.</p></a>
+   <a class="vid" href="https://guitarworld.com/lessons/soloing-strategies-randy-rhoads-scales-blues-licks-and-daring-chromatic-maneuvers" target="_blank" rel="noopener"><small>Article · Guitar World</small><h3>Soloing strategies: Randy Rhoads</h3><p>Tom Kolb breaks down the scales, chromatic moves, trills and tremolo picking behind his solos.</p></a>
+  </div>
+ </div>
+</section>
+<footer>All exercises and the étude are original. For his actual solos, use a licensed transcription. Not affiliated with Randy Rhoads, his estate or any brand.</footer>
+
+<script>
+{
+const S=['e','B','G','D','A','E'],OPEN={e:64,B:59,G:55,D:50,A:45,E:40},HARM={'12':12,'7':19,'5':24};
+const rep=(n,t)=>Array(n).fill(t).join(' ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EX=[
+ {id:'d1',name:'Tremolo bursts',sub:4,start:120,goal:180,
+  why:'Tremolo picking, one note as fast and even as possible, was a staple of his solos. It is also the purest way to find your fast motion.',
+  how:['Bar 1: one beat of 16ths, then a beat of rest. Bar 2: two beats, then rest.','Small, relaxed wrist motion, like turning a key in a lock. The pick barely leaves the string.','If a burst falls apart, make it shorter, not slower.'],
+  t:rep(4,'e5')+' '+rep(4,'r')+' '+rep(4,'e5')+' '+rep(4,'r')+' | '+rep(8,'e5')+' '+rep(8,'r')},
+ {id:'d2',name:'Double-picked chromatic',sub:4,start:100,goal:150,
+  why:'Randy had his students do lots of double picking for the right hand. Two picks per note keep the picking hand busier than the fretting hand.',
+  how:['Each fret gets a down and an up.','Keep going across all six strings, then come back down.','One finger per fret, fingertips right behind the frets.'],
+  t:'E5 E5 E6 E6 E7 E7 E8 E8 A5 A5 A6 A6 A7 A7 A8 A8 | D5 D5 D6 D6 D7 D7 D8 D8 G5 G5 G6 G6 G7 G7 G8 G8'},
+ {id:'d3',name:'Pentatonic triplets',sub:3,start:100,goal:160,
+  why:'Two notes per string means a string change on every pair, alternating outside and inside picking. The A minor pentatonic box is home base for rock solos.',
+  how:['Count triplets: 1 & a, 2 & a.','Follow the arrows: strict alternate picking.','If one crossing snags, loop just that bar and burst it.'],
+  t:'e8 e5 B8 B5 G7 G5 | D7 D5 A7 A5 E8 E5'},
+ {id:'d4',name:'Pull-off sextuplets',sub:6,start:70,goal:120,
+  why:'Rapid-fire sextuplet pull-off groups show up in Crazy Train, Over the Mountain and his live solo spot. Pick, pull off, pick: half the picking for twice the flash.',
+  how:['Each group: pick, pull off, then pick the next string.','Six notes per beat: hear it as two groups of three.','Accent the first note of each beat so it doesn\'t smear.'],
+  t:'e8p e5 B8 B8p B5 G7 | G7p G5 D7 D7p D5 A7'},
+ {id:'d5',name:'Open-string pull-offs',sub:4,start:90,goal:150,
+  why:'He used open strings to make fills sound impossibly fast, like the fills in Crazy Train. Pulling off to the open e gives you a pedal tone for free.',
+  how:['Pick the fretted note and pull off to the open string.','Pull slightly downward so the open string really rings.','Mute the B string with the underside of your fretting finger.'],
+  t:'e12p e0 e10p e0 e8p e0 e7p e0 | e8p e0 e10p e0 e12p e0 e13p e0'},
+ {id:'d6',name:'Three-note groups',sub:3,start:100,goal:160,
+  why:'This is how Randy taught scales to his students: three-note groups up and down the neck. It turns a scale into a solo phrase.',
+  how:['A minor, three notes per string from the 5th fret.','Each triplet starts one scale step higher than the last.','Play it picked, then with hammer-ons. He often chose legato for a smoother sound.'],
+  t:'E5 E7 E8 E7 E8 A5 E8 A5 A7 A5 A7 A8 | A7 A8 D5 A8 D5 D7 D5 D7 D9 D7 D9 G5'},
+ {id:'d7',name:'Trill endurance',sub:4,start:100,goal:160,
+  why:'Classical-style trills, two notes in rapid alternation, are all over his solos. They build fretting-hand speed so it can keep up with the pick.',
+  how:['Pick the first note only; the rest are hammer-ons and pull-offs.','Bar 1: index and middle. Bar 2: index and ring. Bar 3: up high on the e string.','30 seconds per bar. Stop at the first burn.'],
+  t:'G7h G9p G7h G9p G7h G9p G7h G9 | G7h G10p G7h G10p G7h G10p G7h G10 | e12h e14p e12h e14p e12h e14p e12h e14'},
+ {id:'d8',name:'Chromatic slide-down',sub:4,start:90,goal:150,
+  why:'Chromatic notes outside the scale are one of his trademarks. A four-fret chromatic run sounds dangerous and tightens hand sync.',
+  how:['One finger per fret, pinky to index.','Every note picked. Watch the B-to-G string change.','Once it flows, tack it onto the end of drill 3.'],
+  t:'e8 e7 e6 e5 B8 B7 B6 B5 | G7 G6 G5 D7 D6 D5 A7 A5'},
+ {id:'d9',name:'Tremolo climb',sub:4,start:110,goal:170,
+  why:'Tremolo-picking a melody up the neck is a classic rock solo move. The picking hand stays steady while the fretting hand climbs.',
+  how:['Four 16ths per note, E minor pentatonic on the high e.','Shift on the beat. The picking hand never changes speed.','Try it at sextuplets once 16ths feel easy.'],
+  t:[12,15,17,19].map(f=>rep(4,'e'+f)).join(' ')+' | '+[22,19,17,15].map(f=>rep(4,'e'+f)).join(' ')}
+];
+const ETUDE={id:'etude',name:'Étude: Polka Dot Express',sub:4,start:70,goal:110,
+ why:'The whole course as one solo. Each bar is a drill you already know.',how:['Learn it two bars at a time with the bar loop.','Use Climb to walk the tempo up while you play along.','Record the full thing on day 30.'],
+ t:rep(8,'e17')+' '+rep(4,'e15')+' '+rep(4,'e12')+' | e8 e5 B8 B5 G7 G5 D7 D5 A7 A5 E8 E5 | e8p e5 B8 B8p B5 G7 G7p G5 D7 D7p D5 A7 | e12p e0 e10p e0 e8p e0 e7p e0 e8p e0 e10p e0 e12p e0 e13p e0 | e8 e7 e6 e5 B8 B7 B6 B5 | G7h G9p G7h G9p G7h G9p G7h G9 | e17~',
+ subs:[4,3,6,4,4,4,4]};
+const SONGS='https://www.songsterr.com/a/wsa/';
+const BLIZ={label:'Blizzard of Ozz tab book',url:'https://www.halleonard.com/product/2500348/ozzy-osbourne-blizzard-of-ozz'};
+const DIARY={label:'Diary of a Madman tab book',url:'https://www.musiciansfriend.com/books-sheet-music-media/hal-leonard-ozzy-osbourne-diary-of-a-madman-guitar-tab-songbook'};
+const SOLOS=[
+ {id:'crazy',song:'Crazy Train',chips:['Blizzard of Ozz, 1980','Standard tuning','F# minor','.009–.042 strings'],
+  inside:['Opens with a pick-tapped arpeggio pattern: a double tap and pull-off, shifting between F# minor and D major shapes.','Mixes F# natural minor (Aeolian) with the blues scale.','Lightning-fast fills that pull off to open strings.','Legato runs, trills and tremolo picking.','A fast chromatic climb he played with a pick slide, and admitted sometimes sounded sloppy live.'],
+  prep:['d5','d4','d7','d9'],tab:{label:'Real solo on Songsterr',url:SONGS+'ozzy-osbourne-crazy-train-solo-tab-s61178t2'},book:BLIZ,
+  lick:{name:'Tapped triads in F# minor',sub:6,start:60,goal:110,t:'e14t e9p e5 e14t e9p e5 e14t e9p e5 e14t e9p e5 | e17t e14p e10 e17t e14p e10 e17t e14p e10 e17t e14p e10',
+   why:'Original lick. Tap the high note with the edge of your pick, pull off to the fretted notes.',how:['Fret 5 with your index and 9 with your pinky; the pick taps 14.','Then shift: index 10, pinky 14, tap 17. F# minor to D major.','Pull off slightly sideways so each note speaks.']}},
+ {id:'crowley',song:'Mr. Crowley',chips:['Blizzard of Ozz, 1980','Standard tuning','D minor','Three solos'],
+  inside:['Three-note-per-string runs in D natural and harmonic minor with double hammer-ons and pull-offs.','Rapid triad arpeggios that land on chord tones.','Chromatic passages played with strict alternate picking.','A six-note pentatonic lick in sextuplets that trips up a lot of players.','An extended lead break over a classical cycle-of-4ths progression.'],
+  prep:['d6','d4','d7','d8'],tab:{label:'Real solos on Songsterr',url:SONGS+'ozzy-osbourne-mr-crowley-tab-s22027t2'},book:BLIZ,
+  lick:{name:'D harmonic minor legato',sub:6,start:60,goal:110,t:'B10h B11h B14 e10h e12h e13 | e13p e12p e10 B14p B11p B10 | G7 B6 e5 B6 G7 B6',
+   why:'Original lick. That C# at the B string\'s 14th fret is the harmonic minor note that makes it sound like him.',how:['Pick only the first note on each string; hammer the rest.','Bar 2 comes back down with pull-offs.','Bar 3 is a D minor triad, picked. Keep it even.']}},
+ {id:'otm',song:'Over the Mountain',chips:['Diary of a Madman, 1981','Half step down','E minor shapes','.010–.046 strings'],
+  inside:['A double-tracked, baroque-sounding 16th-note melody.','Funky R&B double-stops in the same song.','Unaccompanied breaks: he said the first lick is in E minor and very close to harmonic minor.','Fast sextuplet pull-off groups and tapped harmonics.'],
+  prep:['d2','d4','d6'],tab:{label:'Real solo on Songsterr',url:SONGS+'ozzy-osbourne-over-the-mountain-solo-tab-s15744t3'},book:DIARY,
+  lick:{name:'Baroque 16ths in E minor',sub:4,start:80,goal:140,t:'e12 e11 e12 B12 e15 e14 e15 e12 | e17 e15 e14 e15 e12 e11 e12 B12',
+   why:'Original lick. A baroque-style turn around E with the D# from harmonic minor, all picked.',how:['Every note picked, follow the arrows.','Keep it machine-steady: this style lives on even 16ths.','Tune down a half step if you want to play it with the record.']}},
+ {id:'diary',song:'Diary of a Madman',chips:['Diary of a Madman, 1981','Half step down','Classical intro','Fingerstyle + heavy'],
+  inside:['The acoustic intro grew out of a classical piece his teacher gave him on tour, per bassist Bob Daisley.','Guitar World compares its arpeggios to a modern classical étude by Leo Brouwer.','The song swings between fingerpicked classical guitar and heavy power-chord riffs.','Many fans and players call it the clearest picture of his classical side.'],
+  prep:['d6','d7'],tab:{label:'Real solo on Songsterr',url:SONGS+'ozzy-osbourne-diary-of-a-madman-solo-tab-s22466'},book:DIARY,
+  lick:{name:'Classical arpeggios, fingerstyle',sub:3,start:60,goal:110,t:'A0 D2 G2 B1 G2 D2 | E0 D2 G1 B0 G1 D2 | D0 G2 B3 e1 B3 G2 | E0 G1 B0 e0 B0 G1',
+   why:'Original pattern. Am, E, Dm, E: a dark classical move. A great unplugged warm-up.',how:['Use your fingers: thumb on the bass note, then index, middle, ring.','Let every note ring like a harp.','No pick? The arrows still show the order; ignore down/up here.']}},
+ {id:'fha',song:'Flying High Again',chips:['Diary of a Madman, 1981','Half step down','A','Tapping section'],
+  inside:['The famous tapping section is built from tapped triads that outline the chord changes.','He kept the same tap-and-pull shape and moved it to follow the progression.','A double-tap, pull-off, hammer-on sequence drives the climax.','In his 1982 clinic he walked through how to play it himself.'],
+  prep:['d5','d7'],tab:{label:'Song on Songsterr',url:SONGS+'ozzy-osbourne-flying-high-again-tab-s14910t3'},book:DIARY,
+  lick:{name:'Moving tapped triads',sub:3,start:70,goal:120,t:'e15t e7h e12 e15t e7h e12 e15t e8h e12 e15t e8h e12 | e17t e10h e14 e17t e10h e14 e19t e12h e15 e19t e12h e15',
+   why:'Original lick. One shape follows Em, C, D, Em up the high e string.',how:['Tap, pull off to your index, hammer on with your ring or pinky.','Mute the other strings with your fretting-hand palm edge.','Move the whole hand as one unit at each chord change.']}},
+ {id:'idk',song:"I Don't Know",chips:['Blizzard of Ozz, 1980','Standard tuning','Blues scale lead','Pick tapping'],
+  inside:['The solo leans on the blues scale, high up the neck.','A series of pull-offs across almost all the strings.','He bends the B string and taps three frets higher with the edge of his pick.','A trill between the open G and the 3rd fret, and a shape that slides down chromatically.'],
+  prep:['d3','d7','d8'],tab:{label:'Real solo on Songsterr',url:SONGS+'ozzy-osbourne-i-dont-know-solo-tab-s15953t1'},book:BLIZ,
+  lick:{name:'E blues pull-off run',sub:4,start:80,goal:140,t:'e15p e12 B15p B12 G14 G13 G12 D14 | D14~',
+   why:'Original lick. The B-flat (G string, 13th fret) is the blue note that gives it bite.',how:['Pick, pull off, pick, pull off, then pick the chromatic notes.','Land the last note with a wide, slow vibrato.','Loop bar 1 until it\'s automatic.']}}
+];
+SOLOS.forEach(s=>{s.lick.id='sp-'+s.id});
+const LADDER=EX.concat([ETUDE]),ALL=LADDER.concat(SOLOS.map(s=>s.lick));
+const PH=[[1,4,'Find the fast motion',['d1','d2'],'Bursts feel smooth at 140+','crazy'],[5,8,'String crossing',['d3'],'Drill 3 clean at 115','idk'],[9,12,'Pull-off sextuplets',['d4'],'Clean at 80','otm'],[13,16,'Open-string fills',['d5'],'Clean at 110','crazy'],[17,20,'Scale phrases',['d6'],'Clean at 120','crowley'],[21,24,'Trills and chromatics',['d7','d8'],'30 s trills with no tension','crowley'],[25,27,'Tremolo and whammy',['d9'],'Tremolo climb at 135','fha'],[28,30,'Put it together',['etude'],'Whole étude at 85, recorded','diary']];
+const TIPS=[
+ ['Find your ceiling','Bursts only. Start the playback at your clean speed, then jump +5 at a time until it falls apart. Write that number down: it\'s your burst ceiling.'],
+ ['Burst, then clean','Alternate: one minute of bursts at clean +20, one minute clean. The clean tempo usually creeps up by the third round. Try a round starting on an upstroke too.'],
+ ['Climb day','Loop the tab with Climb on, starting 10 under your clean speed, and play along until it passes you. Then loop at your clean speed with your eyes closed and listen for late notes.'],
+ ['Test day','Record yourself playing the main drill at your best clean tempo. Log it and compare with the first day of this phase.']];
+const NDAYS=30;
+const SUBS=[[1,'Quarters'],[2,'8ths'],[3,'Triplets'],[4,'16ths'],[6,'Sextuplets']];
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let log=LS.get('rhoads-lab-log-v1',{}),days=LS.get('rhoads-lab-days-v1',{}),day=LS.get('rhoads-lab-day30-v1',1),prefs=LS.get('rhoads-lab-prefs-v1',{size:1,count:true});
+const best=id=>(log[id]||[]).reduce((m,x)=>Math.max(m,x.bpm),0);
+const st={bpm:100,sub:4,on:false};
+const $=s=>document.querySelector(s);
+const byId=id=>ALL.find(x=>x.id===id);
+const dname=id=>id==='etude'?'Étude':EX.findIndex(x=>x.id===id)+1;
+const solo=id=>SOLOS.find(s=>s.id===id);
+function phaseOf(id){const p=PH.find(p=>p[3].includes(id));return p?'Days '+p[0]+'–'+p[1]:'Bonus'}
+// tab model
+const CNT={1:{0:'#'},2:{0:'#',6:'&'},3:{0:'#',4:'&',8:'a'},4:{0:'#',3:'e',6:'&',9:'a'},6:{0:'#',6:'&'}};
+function seq(x){const bars=x.t.split('|').map(b=>b.trim().split(/\s+/).filter(Boolean)).filter(b=>b.length),out=[];
+ bars.forEach((bar,bi)=>{const sb=(x.subs&&x.subs[bi])||x.sub;let pos=0,prev='',pk=0;bar.forEach(t=>{const n={b:bi,sb,pos};
+  if(t==='r'){n.rest=1;n.w=1}else{n.s=t[0];n.f=t.slice(1);n.w=n.f.length;const h=n.f.match(/<(\d+)>/);n.m=OPEN[n.s]+(h?(HARM[h[1]]||12):parseInt(n.f,10));n.leg=/[hpt]$/.test(prev);n.vib=/~/.test(n.f);n.tap=/t$/.test(n.f)}
+  const c=(CNT[sb]||{})[pos%12];n.cl=c==='#'?String(Math.floor(pos/12)+1):(c||(sb===6?'.':''));
+  n.pk=n.rest?'':n.tap?'T':n.leg?'':(pk++%2?'↑':'↓');prev=n.rest?'':n.f;pos+=12/sb;out.push(n)})});return out}
+function tabHTML(x){const ns=seq(x),nb=ns.length?ns[ns.length-1].b+1:0,sys=[];
+ for(let b0=0;b0<nb;b0+=2){const rows=S.map(s=>s+'|');let cr='  ',pr='  ';
+  for(let b=b0;b<Math.min(nb,b0+2);b++){ns.forEach((n,i)=>{if(n.b!==b)return;S.forEach((s,k)=>{const txt=(n.s===s)?n.f:'-'.repeat(n.w);rows[k]+='<span data-i="'+i+'">-'+esc(txt)+'</span>'});const pad=v=>(' '+v).padEnd(n.w+1).slice(0,n.w+1);cr+='<span data-i="'+i+'" class="cr">'+esc(pad(n.cl))+'</span>';pr+='<span data-i="'+i+'" class="pr">'+esc(pad(n.pk))+'</span>'});rows.forEach((r,k)=>{rows[k]=r+'-|'});cr+='  ';pr+='  '}
+  sys.push(rows.join('\n')+'\n'+cr+'\n'+pr)}
+ return {html:'<pre class="tab">'+sys.join('\n\n')+'</pre>',bars:nb}}
+// audio
+let ac=null,filt=null;const cache={};
+function getAC(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();filt=ac.createBiquadFilter();filt.type='lowpass';filt.frequency.value=3200;filt.connect(ac.destination)}ac.resume();return ac}
+function pluck(m){if(cache[m])return cache[m];const sr=ac.sampleRate,f=440*2**((m-69)/12),N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*1.4),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);for(let i=0;i<N;i++)d[i]=(Math.random()*2-1)*.8;for(let i=N;i<len;i++)d[i]=(d[i-N]+d[i-N+1])*.4985;return cache[m]=b}
+function click(t,kind,vol){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=kind===3?880:kind===2?1700:kind===1?1100:750;const v=(kind===3?.4:kind===2?.5:kind===1?.34:.14)*(vol||1);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+(kind===3?.25:.04));o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.3)}
+// metronome
+const bpmEl=$('#bpm'),num=$('#bpmNum'),npsEl=$('#nps'),subName=$('#subName'),msg=$('#msg'),lights=[...document.querySelectorAll('#lights i')];
+$('#subs').innerHTML=SUBS.map(s=>'<button data-sub="'+s[0]+'" aria-pressed="false">'+s[1]+'</button>').join('');
+function show(){num.textContent=st.bpm;bpmEl.value=st.bpm;npsEl.textContent=(st.bpm*st.sub/60).toFixed(1);subName.textContent=SUBS.find(s=>s[0]===st.sub)[1].toLowerCase();document.querySelectorAll('#subs button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sub===st.sub)))}
+const setBpm=v=>{st.bpm=Math.max(40,Math.min(240,Math.round(v)));show()};
+bpmEl.addEventListener('input',e=>setBpm(+e.target.value));
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>setBpm(st.bpm+ +b.dataset.step)));
+$('#subs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.sub=+b.dataset.sub;show()}});
+let taps=[];
+$('#tap').addEventListener('click',()=>{const n=performance.now();taps=taps.filter(t=>n-t<2500);taps.push(n);if(taps.length>1)setBpm(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)))});
+let timer=null,next=0,tick=0;
+function flash(n){lights.forEach((l,i)=>{l.classList.toggle('on',i===n);l.classList.toggle('first',i===0)});setTimeout(()=>lights[n]&&lights[n].classList.remove('on'),110)}
+function sched(){while(next<ac.currentTime+.12){const p=tick%st.sub,b=Math.floor(tick/st.sub)%4;click(next,p===0?(b===0?2:1):0);if(p===0){const d=Math.max(0,(next-ac.currentTime)*1000);setTimeout(()=>flash(b),d)}next+=60/st.bpm/st.sub;tick++}}
+function stopMet(){clearInterval(timer);timer=null;st.on=false;$('#play').textContent='Start'}
+$('#play').addEventListener('click',()=>{if(st.on){stopMet();return}stopPlay();try{getAC();next=ac.currentTime+.06;tick=0;timer=setInterval(sched,25);st.on=true;$('#play').textContent='Stop';msg.textContent='Burst at +20, clean where every note is even.'}catch(e){msg.textContent='Sound could not start here. Use a phone metronome at the same tempo.'}});
+// per-tab speed
+const spd={};let lastInst=null;
+const startSpeed=x=>best(x.id)||x.start;
+function setSpd(inst,v){const card=document.querySelector('[data-inst="'+inst+'"]');if(!card)return;const x=byId(card.dataset.drill);v=Math.max(40,Math.min(240,Math.round(v)));spd[inst]=v;card.querySelector('.spd output').textContent=v;card.querySelector('.spd input[type=range]').value=v;card.querySelector('.spd small').textContent=(v*x.sub/60).toFixed(1)+' notes/sec'}
+let pb=null;
+function stopPlay(){if(!pb)return;clearInterval(pb.iv);pb.timers.forEach(clearTimeout);pb.srcs.forEach(s=>{try{s.stop()}catch(e){}});pb.pre.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));pb.card.querySelectorAll('[data-play]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label});pb=null}
+function playItem(inst,loop,btn){const card=document.querySelector('[data-inst="'+inst+'"]'),x=byId(card.dataset.drill),pre=card.querySelector('pre.tab');lastInst=inst;
+ if(pb&&pb.inst===inst&&pb.loop===loop){stopPlay();return}stopPlay();if(st.on)stopMet();try{getAC()}catch(e){msg.textContent='Sound could not start here.';return}
+ const all=seq(x),sel=card.querySelector('select[data-bars]'),bv=sel?sel.value:'all',idx=all.map((n,i)=>i).filter(i=>bv==='all'||all[i].b===+bv);
+ if(!btn)btn=card.querySelector('[data-play="'+(loop?'loop':'listen')+'"]');
+ pb={inst,x,loop,pre,card,k:0,next:ac.currentTime+.12,timers:[],srcs:[],iv:0};btn.setAttribute('aria-pressed','true');btn.textContent='Stop';
+ if(prefs.count){const beat=60/spd[inst];for(let c=0;c<4;c++)click(pb.next+c*beat,c===0?2:1,.6);pb.next+=4*beat}
+ const climb=card.querySelector('.cl input');
+ const pump=()=>{const p=pb;if(!p)return;while(p.next<ac.currentTime+.15){
+  if(p.k>=idx.length){if(p.loop){p.k=0;if(climb&&climb.checked&&spd[inst]<x.goal)setSpd(inst,Math.min(x.goal,spd[inst]+2))}else{clearInterval(p.iv);const last=all[idx[idx.length-1]];p.timers.push(setTimeout(()=>{if(pb===p)stopPlay()},(p.next-ac.currentTime)*1000+(last.vib?900:80)));return}}
+  const i=idx[p.k],n=all[i],d=60/spd[inst]/n.sb,t=p.next;
+  if(n.pos%12===0)click(t,n.pos===0?2:1,.4);
+  if(!n.rest){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=pluck(n.m);g.gain.setValueAtTime(n.leg?.22:n.tap?.3:.34,t);g.gain.setTargetAtTime(0,t+(n.vib?1.1:d*.92),.025);s.connect(g);g.connect(filt);s.start(t);s.stop(t+(n.vib?1.35:d+.25));p.srcs.push(s);if(p.srcs.length>64)p.srcs.splice(0,32)}
+  p.timers.push(setTimeout(()=>{pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'))},Math.max(0,(t-ac.currentTime)*1000)));
+  if(p.timers.length>200)p.timers.splice(0,100);
+  p.next+=d;p.k++}};
+ pb.iv=setInterval(pump,25);pump()}
+// cards
+function hist(x){const h=(log[x.id]||[]).slice(-4).reverse();return h.length?'Recent: '+h.map(e=>e.bpm+' on '+e.d).join(', '):'No tempos logged yet.'}
+function panel(x){const T=tabHTML(x),bars=T.bars>1?'<label class="tg" style="min-height:44px">Loop <select data-bars aria-label="Which bars to play"><option value="all">all bars</option>'+Array.from({length:T.bars},(_,i)=>'<option value="'+i+'">bar '+(i+1)+'</option>').join('')+'</select></label>':'';
+ return T.html+'<div class="spd"><div class="top2"><span><output>'+startSpeed(x)+'</output> BPM playback</span><small></small></div><input type="range" min="40" max="240" value="'+startSpeed(x)+'" data-spd aria-label="Playback speed for '+esc(x.name)+'"><div class="row"><button data-nudge="-5">−5</button><button data-nudge="-1">−1</button><button data-nudge="1">+1</button><button data-nudge="5">+5</button><button data-preset="start">Start '+x.start+'</button><button data-preset="best">My best</button><button data-preset="goal">Goal '+x.goal+'</button></div><div class="row">'+bars+'<label class="cl"><input type="checkbox"> Climb +2 each loop</label></div></div><div class="ctl"><button class="go" data-play="listen" data-label="Listen">Listen</button><button data-play="loop" data-label="Loop">Loop</button><button data-set>Send to metronome</button></div>'+(LADDER.includes(x)?'<div class="ctl"><input type="number" inputmode="numeric" min="30" max="300" placeholder="BPM" aria-label="Best clean BPM for '+esc(x.name)+'"><button data-log>Log clean BPM</button></div><div class="hist" data-h="'+x.id+'">'+esc(hist(x))+'</div>':'')}
+function card(x,inst,tag,id){return '<article class="ex"'+(id?' id="'+id+'"':'')+' data-inst="'+inst+'" data-drill="'+x.id+'"><div><span class="tag">'+tag+'</span><h3>'+esc(x.name)+'</h3><p>'+x.why+'</p><ul>'+x.how.map(h=>'<li>'+h+'</li>').join('')+'</ul><div class="meta">Start <b>'+x.start+' BPM</b> Goal <b>'+x.goal+' BPM</b> Click <b>'+(x.subs?'changes by bar':SUBS.find(s=>s[0]===x.sub)[1])+'</b></div></div><div>'+panel(x)+'</div></article>'}
+function initCards(root){root.querySelectorAll('[data-inst]').forEach(c=>setSpd(c.dataset.inst,startSpeed(byId(c.dataset.drill))))}
+$('#exList').innerHTML=EX.map((x,i)=>card(x,'lib-'+x.id,phaseOf(x.id)+'<span>Drill '+(i+1)+'</span>','lib-'+x.id)).join('');
+$('#etudeBox').innerHTML='<div data-inst="et" data-drill="etude">'+panel(ETUDE)+'</div>';
+$('#spots').innerHTML=SOLOS.map(s=>{const x=s.lick;return '<article class="spot" id="sp-'+s.id+'"><div><h3>'+esc(s.song)+'</h3><div class="chips">'+s.chips.map(c=>'<span>'+esc(c)+'</span>').join('')+'</div><b>What\'s inside the solo</b><ul>'+s.inside.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul><div class="prep"><b>Get ready with:</b>'+s.prep.map(id=>'<a href="#lib-'+id+'">Drill '+dname(id)+'</a>').join('')+'</div><div class="real"><a href="'+s.tab.url+'" target="_blank" rel="noopener">'+esc(s.tab.label)+' ↗</a><a class="alt" href="'+s.book.url+'" target="_blank" rel="noopener">'+esc(s.book.label)+' ↗</a></div></div><div data-inst="sp-'+s.id+'" data-drill="'+x.id+'"><p class="lk">In the style of '+esc(s.song)+'</p><p class="lkh">'+esc(x.name)+'</p><p>'+x.why+'</p><ul>'+x.how.map(h=>'<li>'+h+'</li>').join('')+'</ul>'+panel(x)+'</div></article>'}).join('');
+initCards(document);
+document.addEventListener('input',e=>{const r=e.target.closest('[data-spd]');if(r){const inst=r.closest('[data-inst]').dataset.inst;lastInst=inst;setSpd(inst,+r.value)}});
+document.addEventListener('change',e=>{const b=e.target.closest('select[data-bars]');if(b&&pb&&pb.inst===b.closest('[data-inst]').dataset.inst){const inst=pb.inst,loop=pb.loop;stopPlay();playItem(inst,loop)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#lib-"]');if(a){e.preventDefault();$('#library details').open=true;const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const c=e.target.closest('[data-inst]');if(!c)return;const inst=c.dataset.inst,x=byId(c.dataset.drill),b=e.target.closest('button');if(!b)return;lastInst=inst;
+ if(b.dataset.nudge)setSpd(inst,spd[inst]+ +b.dataset.nudge);
+ if(b.dataset.preset)setSpd(inst,b.dataset.preset==='start'?x.start:b.dataset.preset==='goal'?x.goal:startSpeed(x));
+ if(b.dataset.play)playItem(inst,b.dataset.play==='loop',b);
+ if(b.hasAttribute('data-set')){st.sub=x.sub;setBpm(spd[inst]);msg.textContent='Loaded '+x.name+' at '+spd[inst]+'. Hit Start.';$('#play').scrollIntoView({behavior:'smooth',block:'center'})}
+ if(b.hasAttribute('data-log')){const inp=c.querySelector('.ctl input'),v=Math.round(+inp.value);if(!v||v<30||v>300){inp.focus();return}const d=new Date();(log[x.id]=log[x.id]||[]).push({bpm:v,d:(d.getMonth()+1)+'/'+d.getDate()});LS.set('rhoads-lab-log-v1',log);inp.value='';document.querySelectorAll('[data-h="'+x.id+'"]').forEach(h=>h.textContent=hist(x));ladder()}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea')||!lastInst||e.metaKey||e.ctrlKey)return;const c=document.querySelector('[data-inst="'+lastInst+'"]');if(!c)return;
+ if(e.code==='Space'){e.preventDefault();if(pb&&pb.inst===lastInst)stopPlay();else playItem(lastInst,true)}
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();setSpd(lastInst,spd[lastInst]+(e.key==='ArrowUp'?5:-5))}});
+function ladder(){$('#ladder').innerHTML=LADDER.map((x,i)=>{const b=best(x.id),v=b||x.start,pct=Math.max(4,Math.min(100,(v-40)/(x.goal-40)*100));return '<div class="rung"><span>'+(x.id==='etude'?'Étude':(i+1)+'. '+esc(x.name))+'</span><div class="track"><div class="fill" style="width:'+pct+'%;opacity:'+(b?1:.3)+'"></div></div><em>'+(b||'–')+' / '+x.goal+'</em></div>'}).join('')}
+// prefs
+function applyPrefs(){document.body.classList.remove('tab0','tab1','tab2');document.body.classList.add('tab'+prefs.size);document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.size===prefs.size)));$('#countIn').checked=!!prefs.count;LS.set('rhoads-lab-prefs-v1',prefs)}
+document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{prefs.size=+b.dataset.size;applyPrefs()}));
+$('#countIn').addEventListener('change',e=>{prefs.count=e.target.checked;applyPrefs()});
+// days
+function lessonFor(n){const idx=PH.findIndex(p=>n>=p[0]&&n<=p[1]),p=PH[idx],pos=n-p[0],len=p[1]-p[0]+1,f=p[3],test=pos===len-1,main=test?f[0]:f[pos%f.length];const warm=idx===0?(main==='d1'?'d2':'d1'):(n%2?'d1':'d2');const prev=[];for(let k=1;k<idx;k++)PH[k][3].forEach(id=>prev.push(id));const fin=idx>=2?prev[pos%prev.length]:null;const tip=TIPS[len===4?pos:[0,2,3][pos]];return {n,p,tip,blocks:[['2 min','Warm-up',warm],[fin?'6 min':'8 min','Main drill',main]].concat(fin?[['2 min','Review',fin]]:[])}}
+const opts=PH.map(p=>'<optgroup label="Days '+p[0]+'–'+p[1]+': '+p[2]+'">'+Array.from({length:p[1]-p[0]+1},(_,i)=>{const n=p[0]+i;return '<option value="'+n+'">Day '+n+(n===p[1]?' (test)':'')+'</option>'}).join('')+'</optgroup>').join('');
+document.querySelectorAll('[data-day]').forEach(s=>{s.innerHTML=opts});
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function renderDay(){stopPlay();endSession();day=Math.max(1,Math.min(NDAYS,day));LS.set('rhoads-lab-day30-v1',day);const L=lessonFor(day);
+ document.querySelectorAll('[data-day]').forEach(s=>{s.value=day});
+ $('#ltitle').textContent='Day '+L.n+' of '+NDAYS;
+ $('#dtip').innerHTML='<b>'+esc(L.p[2])+' · '+esc(L.tip[0])+'</b>'+esc(L.tip[1]);
+ $('#blocks').innerHTML=L.blocks.map((b,i)=>{const x=byId(b[2]);return '<div class="block" data-b="'+i+'"><div class="bh"><b>'+b[0]+'</b><span>'+b[1]+': '+esc(x.name)+'</span></div>'+card(x,'L'+i,b[1])+'</div>'}).join('');
+ initCards($('#blocks'));
+ const so=solo(L.p[5]);$('#bonus').innerHTML='<a href="#sp-'+so.id+'"><small>Bonus · this phase builds toward</small><strong>'+esc(so.song)+'</strong><span>See what\'s in the solo, play a lick in its style, and open the real tab.</span><em>Go ↓</em></a>';
+ $('#focus').textContent=L.p[2];
+ today(L)}
+function today(L){L=L||lessonFor(day);const k=key(new Date()),done=days[k]||[];
+ $('#set').innerHTML=L.blocks.map((b,i)=>{const x=byId(b[2]);return '<li><label><input type="checkbox" data-c="'+i+'"'+(done[i]?' checked':'')+'><b>'+b[0]+'</b><span>'+b[1]+': '+esc(x.id==='etude'?'Étude':x.name)+'</span></label></li>'}).join('');
+ const full=k2=>{const a=days[k2]||[];return a.length>=2&&a.every(Boolean)};
+ let streak=0;const d=new Date();if(!full(key(d)))d.setDate(d.getDate()-1);while(full(key(d))){streak++;d.setDate(d.getDate()-1)}$('#streak').textContent=streak;
+ const cells=[];for(let i=29;i>=0;i--){const c=new Date();c.setDate(c.getDate()-i);const n=(days[key(c)]||[]).filter(Boolean).length;cells.push('<i class="'+(full(key(c))?'full':n?'half':'')+(i===0?' now':'')+'" title="'+key(c)+'"></i>')}$('#grid').innerHTML=cells.join('')}
+function markDone(i,v){const k=key(new Date()),n=lessonFor(day).blocks.length,d=(days[k]||[]).slice(0,n);while(d.length<n)d.push(0);d[i]=v?1:0;days[k]=d;LS.set('rhoads-lab-days-v1',days);today()}
+$('#set').addEventListener('change',e=>{const c=e.target.closest('[data-c]');if(c)markDone(+c.dataset.c,c.checked)});
+document.querySelectorAll('[data-day]').forEach(s=>s.addEventListener('change',e=>{day=+e.target.value;renderDay()}));
+[['#prevDay',-1],['#nextDay',1],['#prevDay2',-1],['#nextDay2',1]].forEach(([s,v])=>$(s).addEventListener('click',()=>{day+=v;renderDay();if(s.endsWith('2'))$('#lesson').scrollIntoView({behavior:'smooth'})}));
+// session timer
+let sess=null;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function chime(){try{getAC();const t=ac.currentTime+.02;click(t,3,1);click(t+.18,3,1)}catch(e){}}
+function sessShow(){const L=lessonFor(day),b=L.blocks[sess.i];$('#sessTime').textContent=fmt(sess.left);$('#sessTxt').textContent=(sess.paused?'Paused · ':'')+b[1]+': '+byId(b[2]).name+' ('+(sess.i+1)+'/'+L.blocks.length+')';document.querySelectorAll('.block').forEach(el=>el.classList.toggle('now',+el.dataset.b===sess.i))}
+function goBlock(i){const L=lessonFor(day);if(i>=L.blocks.length){endSession();$('#sessBtn').textContent='Session done! Run it again';chime();return}sess.i=i;sess.left=parseInt(L.blocks[i][0],10)*60;const el=document.querySelector('.block[data-b="'+i+'"]');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});sessShow()}
+function endSession(){if(!sess)return;clearInterval(sess.iv);sess=null;$('#sessBar').classList.remove('on');document.querySelectorAll('.block.now').forEach(el=>el.classList.remove('now'));$('#sessBtn').textContent='Start 10-min session'}
+$('#sessBtn').addEventListener('click',()=>{if(sess){endSession();return}sess={i:0,left:0,paused:false};$('#sessBar').classList.add('on');$('#sessBtn').textContent='End session';chime();goBlock(0);
+ sess.iv=setInterval(()=>{if(!sess||sess.paused)return;sess.left--;if(sess.left<=0){markDone(sess.i,true);stopPlay();chime();goBlock(sess.i+1)}else sessShow()},1000)});
+$('#sessPause').addEventListener('click',()=>{if(!sess)return;sess.paused=!sess.paused;$('#sessPause').textContent=sess.paused?'Resume':'Pause';sessShow()});
+$('#sessSkip').addEventListener('click',()=>{if(!sess)return;markDone(sess.i,true);stopPlay();chime();goBlock(sess.i+1)});
+$('#sessStop').addEventListener('click',endSession);
+$('#planBody').innerHTML=PH.map(p=>'<tr><td data-l="Days">'+p[0]+'–'+p[1]+'</td><td data-l="Focus">'+p[2]+'</td><td data-l="Drills">'+p[3].map(dname).join(', ')+(p[0]===25?' + whammy':'')+'</td><td data-l="Goal">'+p[4]+'</td></tr>').join('');
+applyPrefs();ladder();renderDay();show();
+}
+
+</script>
+</body>
+</html>
