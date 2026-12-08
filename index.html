@@ -146,7 +146,7 @@ input[type=range]{width:100%;accent-color:#ff4057;height:44px}
 .bonus span{grid-column:1;color:#cfc7bd;font-size:15px}
 .bonus em{grid-row:1/4;grid-column:2;font-style:normal;font-weight:700;border:1px solid #4a4444;border-radius:10px;padding:10px 14px;white-space:nowrap}
 .block.now .ex{outline:3px solid var(--acc);outline-offset:3px}
-#sessBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:none;gap:10px;align-items:center;background:var(--stage);color:var(--bone);border:2px solid var(--bone);border-radius:16px;padding:8px 8px 8px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);width:min(560px,calc(100% - 24px))}
+#sessBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:none;gap:10px;align-items:center;background:var(--stage);color:var(--bone);border:2px solid var(--bone);border-radius:16px;padding:8px 8px 8px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);width:min(560px,calc(100% - 24px))}
 #sessBar.on{display:flex}
 #sessBar b{font:400 26px/1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 #sessBar span{flex:1;font-size:14px;color:#ddd6cc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -181,6 +181,7 @@ pre.tab .hit.fr{color:#14040a}
   </div>
   <div class="tools">
    <button class="go" id="sessBtn">Start 10-min session</button>
+   <button id="standDay">Music stand mode</button>
    <label class="tg"><input type="checkbox" id="countIn"> Count-in before playback</label>
    <span class="tg">Tab size <button data-size="0" aria-label="Small tab">S</button><button data-size="1" aria-label="Medium tab">M</button><button data-size="2" aria-label="Large tab">L</button></span>
    <details class="legend-box"><summary>How to read the tab</summary><p>Six lines are the strings, high e on top. Numbers are frets. Under each note, one row counts the beat (1 e &amp; a for 16ths, 1 &amp; a for triplets) and the next shows the pick stroke: ↓ down, ↑ up, T tap with the pick edge, blank means hammer-on or pull-off. The <b>F</b> row right under the strings is your fretting-hand finger: 1 index, 2 middle, 3 ring, 4 pinky, 0 open string, T pick-hand tap. The fretboard under each tab shows your hand moving with the music; tap any note, or use ◀ Note ▶, to freeze on a shape. h = hammer-on, p = pull-off, t = tap and pull off, ~ = vibrato, &lt;12&gt; = harmonic. Keys: <b>space</b> plays or stops the last tab you used, <b>↑ ↓</b> change its speed by 5.</p></details>
@@ -191,6 +192,31 @@ pre.tab .hit.fr{color:#14040a}
   <div class="dnav"><button id="prevDay2">← Previous day</button><button class="go" id="nextDay2">Next day →</button></div>
  </div>
 </section>
+
+<style>
+#stand{position:fixed;inset:0;z-index:50;background:#070707;color:#f1ede6;display:none;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#stand.on{display:grid}
+body.standing{overflow:hidden}
+.sh{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.sh h2{font:400 clamp(24px,3.6vw,40px)/1 "Metal Mania",serif;color:#fff;margin:0;flex:1;min-width:0}
+.sh .bpmbig{font:400 clamp(34px,5vw,56px)/1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sh .bpmbig small{font:700 14px Archivo,sans-serif;color:#ff8a99;margin-left:4px}
+#stand button{min-height:56px;min-width:56px;font-size:20px;border-radius:14px;background:#1c1a1a;color:#f1ede6;border:1px solid #4a4444;padding:0 18px}
+#stand button.go{background:#ff4057;border-color:#ff4057;color:#14040a}
+#stand button[aria-pressed=true]{background:#f1ede6;color:#111}
+#stand .tabwrap{overflow:auto;min-height:0;border-radius:14px;background:#0b0b0b;border:1px solid #2a2626;scroll-behavior:smooth}
+#stand pre.tab{font-size:clamp(17px,2.4vw,28px);line-height:1.5;border:0;background:transparent;padding:16px 18px;overflow:visible;width:max-content;min-width:100%;padding-bottom:45vh}
+#stand .neck{margin:0;padding:6px}
+#stand .neck svg{height:clamp(170px,30vh,340px)}
+#stand .nk-row{font-size:clamp(15px,1.6vw,19px)}
+#stand .nk-key,#stand .spd small,#stand .spd input{display:none}
+#stand .spd{display:none}
+.sbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.sbar .sep{width:1px;height:40px;background:#3a3434}
+@media(max-height:560px){#stand{grid-template-rows:auto minmax(0,1fr) auto auto;gap:6px}#stand .neck svg{height:104px}#stand .nk-row{font-size:13px;padding-top:0}#stand pre.tab{font-size:14px;line-height:1.3;padding:8px 12px}#stand button{min-height:44px;min-width:44px;font-size:17px;padding:0 12px}.sh .bpmbig{font-size:30px}.sh h2{font-size:22px}}
+@media(max-width:560px){.sbar .sep{display:none}#stand button{padding:0 12px}}
+</style>
+<div id="stand" role="dialog" aria-modal="true" aria-label="Music stand mode"></div>
 
 <div id="sessBar" role="status" aria-live="polite"><b id="sessTime">2:00</b><span id="sessTxt">Warm-up</span><button id="sessPause">Pause</button><button id="sessSkip">Next</button><button id="sessStop" aria-label="End session">✕</button></div>
 
@@ -516,10 +542,10 @@ function fingers(ns){const fr=ns.map((n,i)=>(!n.rest&&!n.tap&&n.fr>0)?i:-1).filt
   else{if(p===null||n.fr<p||n.fr>p+3){let lo=n.fr,hi=n.fr;for(let j=k+1;j<fr.length;j++){const f=ns[fr[j]];if(f.fx)break;const a=Math.min(lo,f.fr),b=Math.max(hi,f.fr);if(b-a>3)break;lo=a;hi=b}p=Math.max(1,lo)}n.fg=String(n.fr-p+1)}
   n.p=p});
  let nx=null;for(let i=ns.length-1;i>=0;i--){if(ns[i].p)nx=ns[i].p;else ns[i].p=nx}let last=null;ns.forEach(n=>{if(n.p)last=n.p;else n.p=last||1;if(!n.fg)n.fg=n.rest?'':n.tap?'T':n.fr===0?'0':''})}
-function tabHTML(x){const ns=seq(x),nb=ns.length?ns[ns.length-1].b+1:0,sys=[];
- for(let b0=0;b0<nb;b0+=2){const rows=S.map(s=>s+'|');let fg='<span class="flb">F </span>',cr='  ',pr='  ';
-  for(let b=b0;b<Math.min(nb,b0+2);b++){ns.forEach((n,i)=>{if(n.b!==b)return;S.forEach((s,k)=>{const txt=(n.s===s)?n.f:'-'.repeat(n.w);rows[k]+='<span data-i="'+i+'">-'+esc(txt)+'</span>'});const pad=v=>(' '+v).padEnd(n.w+1).slice(0,n.w+1);fg+='<span data-i="'+i+'" class="fr f'+(n.fg||'x')+'">'+esc(pad(n.fg))+'</span>';cr+='<span data-i="'+i+'" class="cr">'+esc(pad(n.cl))+'</span>';pr+='<span data-i="'+i+'" class="pr">'+esc(pad(n.pk))+'</span>'});rows.forEach((r,k)=>{rows[k]=r+'-|'});fg+='  ';cr+='  ';pr+='  '}
-  sys.push(rows.join('\n')+'\n'+fg+'\n'+cr+'\n'+pr)}
+function tabHTML(x,per,compact){per=per||2;const ns=seq(x),nb=ns.length?ns[ns.length-1].b+1:0,sys=[];
+ for(let b0=0;b0<nb;b0+=per){const rows=S.map(s=>s+'|');let fg='<span class="flb">F </span>',cr='  ',pr='  ';
+  for(let b=b0;b<Math.min(nb,b0+per);b++){ns.forEach((n,i)=>{if(n.b!==b)return;S.forEach((s,k)=>{const txt=(n.s===s)?n.f:'-'.repeat(n.w);rows[k]+='<span data-i="'+i+'">-'+esc(txt)+'</span>'});const pad=v=>(' '+v).padEnd(n.w+1).slice(0,n.w+1);fg+='<span data-i="'+i+'" class="fr f'+(n.fg||'x')+'">'+esc(pad(n.fg))+'</span>';cr+='<span data-i="'+i+'" class="cr">'+esc(pad(n.cl))+'</span>';pr+='<span data-i="'+i+'" class="pr">'+esc(pad(n.pk))+'</span>'});rows.forEach((r,k)=>{rows[k]=r+'-|'});fg+='  ';cr+='  ';pr+='  '}
+  sys.push(rows.join('\n')+'\n'+fg+(compact?'':'\n'+cr+'\n'+pr))}
  return {html:'<pre class="tab">'+sys.join('\n\n')+'</pre>',bars:nb}}
 // audio
 let ac=null,filt=null;const cache={};
@@ -544,7 +570,7 @@ $('#play').addEventListener('click',()=>{if(st.on){stopMet();return}stopPlay();t
 // per-tab speed
 const spd={};let lastInst=null;
 const startSpeed=x=>best(x.id)||x.start;
-function setSpd(inst,v){const card=document.querySelector('[data-inst="'+inst+'"]');if(!card)return;const x=byId(card.dataset.drill);v=Math.max(40,Math.min(240,Math.round(v)));spd[inst]=v;card.querySelector('.spd output').textContent=v;card.querySelector('.spd input[type=range]').value=v;card.querySelector('.spd small').textContent=(v*x.sub/60).toFixed(1)+' notes/sec'}
+function setSpd(inst,v){const card=document.querySelector('[data-inst="'+inst+'"]');if(!card)return;if(inst==='stand'){const bb=document.querySelector('[data-inst-bpm]');if(bb)bb.innerHTML=Math.max(40,Math.min(240,Math.round(v)))+'<small>BPM</small>'}const x=byId(card.dataset.drill);v=Math.max(40,Math.min(240,Math.round(v)));spd[inst]=v;card.querySelector('.spd output').textContent=v;card.querySelector('.spd input[type=range]').value=v;card.querySelector('.spd small').textContent=(v*x.sub/60).toFixed(1)+' notes/sec'}
 let pb=null;
 function stopPlay(){if(!pb)return;clearInterval(pb.iv);pb.timers.forEach(clearTimeout);pb.srcs.forEach(s=>{try{s.stop()}catch(e){}});pb.pre.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));pb.card.querySelectorAll('[data-play]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent=b.dataset.label});pb=null}
 function playItem(inst,loop,btn){const card=document.querySelector('[data-inst="'+inst+'"]'),x=byId(card.dataset.drill),pre=card.querySelector('pre.tab');lastInst=inst;
@@ -559,25 +585,26 @@ function playItem(inst,loop,btn){const card=document.querySelector('[data-inst="
   const i=idx[p.k],n=all[i],d=60/spd[inst]/n.sb,t=p.next;
   if(n.pos%12===0)click(t,n.pos===0?2:1,.4);
   if(!n.rest){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=pluck(n.m);g.gain.setValueAtTime(n.leg?.22:n.tap?.3:.34,t);g.gain.setTargetAtTime(0,t+(n.vib?1.1:d*.92),.025);s.connect(g);g.connect(filt);s.start(t);s.stop(t+(n.vib?1.35:d+.25));p.srcs.push(s);if(p.srcs.length>64)p.srcs.splice(0,32)}
-  p.timers.push(setTimeout(()=>{pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'));drawHand(inst,i)},Math.max(0,(t-ac.currentTime)*1000)));p.timers.push(setTimeout(()=>{if(pb===p)drawHand(inst,i,true,true)},Math.max(0,(t+d*.5-ac.currentTime)*1000)));
+  p.timers.push(setTimeout(()=>{pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'));drawHand(inst,i);if(inst==='stand')follow(pre,i)},Math.max(0,(t-ac.currentTime)*1000)));p.timers.push(setTimeout(()=>{if(pb===p)drawHand(inst,i,true,true)},Math.max(0,(t+d*.5-ac.currentTime)*1000)));
   if(p.timers.length>200)p.timers.splice(0,100);
   p.next+=d;p.k++}};
  pb.iv=setInterval(pump,25);pump()}
 // cards
 function hist(x){const h=(log[x.id]||[]).slice(-4).reverse();return h.length?'Recent: '+h.map(e=>e.bpm+' on '+e.d).join(', '):'No tempos logged yet.'}
 function panel(x){const T=tabHTML(x),bars=T.bars>1?'<label class="tg" style="min-height:44px">Loop <select data-bars aria-label="Which bars to play"><option value="all">all bars</option>'+Array.from({length:T.bars},(_,i)=>'<option value="'+i+'">bar '+(i+1)+'</option>').join('')+'</select></label>':'';
- return T.html+'<div class="neck"><svg role="img" aria-label="Fretting hand on the fretboard"></svg><div class="nk-row"><span class="nk-info"></span><span class="nk-key"><span><b style="background:#5cb8ff">1</b>index</span><span><b style="background:#6fe08a">2</b>middle</span><span><b style="background:#ffc94a">3</b>ring</span><span><b style="background:#ff7aa0">4</b>pinky</span><span><b style="background:#ff4057">T</b>pick taps</span></span></div><div class="row" style="padding:6px 6px 0"><button data-note="-1" aria-label="Previous note">◀ Note</button><button data-note="1" aria-label="Next note">Note ▶</button><span style="font-size:13px;color:#bdb5ae">or tap any note in the tab</span></div></div><div class="spd"><div class="top2"><span><output>'+startSpeed(x)+'</output> BPM playback</span><small></small></div><input type="range" min="40" max="240" value="'+startSpeed(x)+'" data-spd aria-label="Playback speed for '+esc(x.name)+'"><div class="row"><button data-nudge="-5">−5</button><button data-nudge="-1">−1</button><button data-nudge="1">+1</button><button data-nudge="5">+5</button><button data-preset="start">Start '+x.start+'</button><button data-preset="best">My best</button><button data-preset="goal">Goal '+x.goal+'</button></div><div class="row">'+bars+'<label class="cl"><input type="checkbox"> Climb +2 each loop</label></div></div><div class="ctl"><button class="go" data-play="listen" data-label="Listen">Listen</button><button data-play="loop" data-label="Loop">Loop</button><button data-set>Send to metronome</button></div>'+(LADDER.includes(x)?'<div class="ctl"><input type="number" inputmode="numeric" min="30" max="300" placeholder="BPM" aria-label="Best clean BPM for '+esc(x.name)+'"><button data-log>Log clean BPM</button></div><div class="hist" data-h="'+x.id+'">'+esc(hist(x))+'</div>':'')}
+ return T.html+'<div class="neck"><svg role="img" aria-label="Fretting hand on the fretboard"></svg><div class="nk-row"><span class="nk-info"></span><span class="nk-key"><span><b style="background:#5cb8ff">1</b>index</span><span><b style="background:#6fe08a">2</b>middle</span><span><b style="background:#ffc94a">3</b>ring</span><span><b style="background:#ff7aa0">4</b>pinky</span><span><b style="background:#ff4057">T</b>pick taps</span></span></div><div class="row" style="padding:6px 6px 0"><button data-note="-1" aria-label="Previous note">◀ Note</button><button data-note="1" aria-label="Next note">Note ▶</button><span style="font-size:13px;color:#bdb5ae">or tap any note in the tab</span></div></div><div class="spd"><div class="top2"><span><output>'+startSpeed(x)+'</output> BPM playback</span><small></small></div><input type="range" min="40" max="240" value="'+startSpeed(x)+'" data-spd aria-label="Playback speed for '+esc(x.name)+'"><div class="row"><button data-nudge="-5">−5</button><button data-nudge="-1">−1</button><button data-nudge="1">+1</button><button data-nudge="5">+5</button><button data-preset="start">Start '+x.start+'</button><button data-preset="best">My best</button><button data-preset="goal">Goal '+x.goal+'</button></div><div class="row">'+bars+'<label class="cl"><input type="checkbox"> Climb +2 each loop</label></div></div><div class="ctl"><button class="go" data-play="listen" data-label="Listen">Listen</button><button data-play="loop" data-label="Loop">Loop</button><button data-set>Send to metronome</button><button data-stand class="standbtn">Music stand mode</button></div>'+(LADDER.includes(x)?'<div class="ctl"><input type="number" inputmode="numeric" min="30" max="300" placeholder="BPM" aria-label="Best clean BPM for '+esc(x.name)+'"><button data-log>Log clean BPM</button></div><div class="hist" data-h="'+x.id+'">'+esc(hist(x))+'</div>':'')}
 function card(x,inst,tag,id){return '<article class="ex"'+(id?' id="'+id+'"':'')+' data-inst="'+inst+'" data-drill="'+x.id+'"><div><span class="tag">'+tag+'</span><h3>'+esc(x.name)+'</h3><p>'+x.why+'</p><ul>'+x.how.map(h=>'<li>'+h+'</li>').join('')+'</ul><div class="meta">Start <b>'+x.start+' BPM</b> Goal <b>'+x.goal+' BPM</b> Click <b>'+(x.subs?'changes by bar':SUBS.find(s=>s[0]===x.sub)[1])+'</b></div></div><div>'+panel(x)+'</div></article>'}
 const CS={};
 function initCards(root){root.querySelectorAll('[data-inst]').forEach(c=>{const inst=c.dataset.inst,x=byId(c.dataset.drill);setSpd(inst,startSpeed(x));CS[inst]={ns:seq(x),cur:0};const nk=c.querySelector('.neck');if(nk){neckRO.observe(nk);drawHand(inst,0)}})}
 const neckRO=new ResizeObserver(es=>es.forEach(e=>{const c=e.target.closest('[data-inst]');if(c&&CS[c.dataset.inst])drawHand(c.dataset.inst,CS[c.dataset.inst].cur,true)}));
-function showNote(inst,i){const c=document.querySelector('[data-inst="'+inst+'"]'),pre=c.querySelector('pre.tab'),n=CS[inst].ns[i];pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'));drawHand(inst,i);
+function follow(pre,i){const sp=pre.querySelector('[data-i="'+i+'"]'),w=pre.closest('.tabwrap');if(!sp||!w)return;const a=sp.getBoundingClientRect(),b=w.getBoundingClientRect();if(a.top<b.top+4||a.top>b.top+b.height*.3)w.scrollTop+=a.top-b.top-10;if(a.left<b.left+20||a.right>b.right-20)w.scrollLeft+=a.left-b.left-b.width*.4}
+function showNote(inst,i){const c=document.querySelector('[data-inst="'+inst+'"]'),pre=c.querySelector('pre.tab'),n=CS[inst].ns[i];pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'));drawHand(inst,i);if(inst==='stand')follow(pre,i);
  if(n&&!n.rest){try{getAC();const t=ac.currentTime+.02,src=ac.createBufferSource(),g=ac.createGain();src.buffer=pluck(n.m);g.gain.setValueAtTime(.34,t);g.gain.setTargetAtTime(0,t+.6,.08);src.connect(g);g.connect(filt);src.start(t);src.stop(t+1.2)}catch(e){}}}
 const FC={1:'#5cb8ff',2:'#6fe08a',3:'#ffc94a',4:'#ff7aa0'},FN={1:'index',2:'middle',3:'ring',4:'pinky'},SN={e:'high e',B:'B',G:'G',D:'D',A:'A',E:'low E'};
 function drawHand(inst,i,quiet,ant){const c=document.querySelector('[data-inst="'+inst+'"]'),st=CS[inst];if(!c||!st||!st.ns.length)return;i=Math.max(0,Math.min(st.ns.length-1,i));
  let k=i;while(st.ns[k]&&st.ns[k].rest&&k>0)k--;st.cur=i;const n=st.ns[k],svg=c.querySelector('.neck svg');if(!svg||!n)return;
  let nj=-1;for(let q=1;q<st.ns.length;q++){const z=(k+q)%st.ns.length;if(!st.ns[z].rest){nj=z;break}}const nn=nj>=0?st.ns[nj]:null;
- const W=svg.clientWidth||600,H=192,L=30,Rm=10,top=62,nh=92,bot=top+nh,p=n.p||1;
+ const sc=Math.max(1,(svg.clientHeight||192)/192),W=(svg.clientWidth||600)/sc,H=192,L=30,Rm=10,top=62,nh=92,bot=top+nh,p=n.p||1;
  let s0=Math.max(0,Math.min(p,nn&&nn.fr>0&&!nn.tap?nn.p:p)-1),nF=Math.max(5,Math.min(15,Math.floor((W-L-Rm)/66)));const far=Math.max(n.fr||0,nn?nn.fr||0:0);if(far>s0+nF-1)nF=Math.min(15,far-s0+1);if(s0+nF>24)s0=Math.max(0,24-nF);const fw=(W-L-Rm)/nF,X=f=>L+(f-s0)*fw,NX=f=>f===0?L-11:X(f)-fw*.4,sy=k=>top+9+k*((nh-18)/5),SY=s=>sy(S.indexOf(s));
  let o='<defs><linearGradient id="wd'+inst+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2416"/><stop offset="1" stop-color="#22140c"/></linearGradient><linearGradient id="sk'+inst+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c3a0"/><stop offset="1" stop-color="#d9946c"/></linearGradient></defs>';
  // thumb peeks out behind the neck on the low E side
@@ -626,12 +653,35 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#lib-"]
  const c=e.target.closest('[data-inst]');if(!c)return;const inst=c.dataset.inst,x=byId(c.dataset.drill),b=e.target.closest('button');
  const sp=e.target.closest('pre.tab span[data-i]');if(sp){lastInst=inst;if(pb&&pb.inst===inst)stopPlay();showNote(inst,+sp.dataset.i);return}
  if(!b)return;lastInst=inst;
+ if(b.hasAttribute('data-stand')){const ids=/^L\d$/.test(inst)?lessonFor(day).blocks.map(q=>q[2]):[x.id];openStand(x.id,spd[inst],ids);return}
  if(b.dataset.note){if(pb&&pb.inst===inst)stopPlay();const st2=CS[inst];let i=st2.cur+ +b.dataset.note;const N=st2.ns.length;i=(i+N)%N;while(st2.ns[i].rest&&N>1)i=(i+ +b.dataset.note+N)%N;showNote(inst,i);return}
  if(b.dataset.nudge)setSpd(inst,spd[inst]+ +b.dataset.nudge);
  if(b.dataset.preset)setSpd(inst,b.dataset.preset==='start'?x.start:b.dataset.preset==='goal'?x.goal:startSpeed(x));
  if(b.dataset.play)playItem(inst,b.dataset.play==='loop',b);
  if(b.hasAttribute('data-set')){st.sub=x.sub;setBpm(spd[inst]);msg.textContent='Loaded '+x.name+' at '+spd[inst]+'. Hit Start.';$('#play').scrollIntoView({behavior:'smooth',block:'center'})}
  if(b.hasAttribute('data-log')){const inp=c.querySelector('.ctl input'),v=Math.round(+inp.value);if(!v||v<30||v>300){inp.focus();return}const d=new Date();(log[x.id]=log[x.id]||[]).push({bpm:v,d:(d.getMonth()+1)+'/'+d.getDate()});LS.set('rhoads-lab-log-v1',log);inp.value='';document.querySelectorAll('[data-h="'+x.id+'"]').forEach(h=>h.textContent=hist(x));ladder()}});
+// music stand mode: one big view of a tab, its hand and the controls
+let standList=[],standPos=0,wake=null;
+function openStand(id,speed,list){standList=list||[id];standPos=Math.max(0,standList.indexOf(id));const x=byId(id),ov=$('#stand');stopPlay();
+ ov.innerHTML='<div class="sh"><h2>'+esc(x.name)+'</h2><span class="bpmbig" data-inst-bpm>'+(speed||startSpeed(x))+'<small>BPM</small></span><button data-close aria-label="Close music stand mode">✕ Close</button></div>'
+  +'<div data-inst="stand" data-drill="'+x.id+'" style="display:contents">'+'<div class="tabwrap">'+tabHTML(x,innerWidth<760?1:2,innerHeight<560).html+'</div>'
+  +'<div class="neck"><svg role="img" aria-label="Fretting hand on the fretboard"></svg><div class="nk-row"><span class="nk-info"></span><span class="nk-key"></span></div></div>'
+  +'<div class="sbar"><div class="spd"><output></output><input type="range" min="40" max="240" data-spd><small></small></div>'
+  +(standList.length>1?'<button data-sdrill="-1" aria-label="Previous drill">◀ Drill</button>':'')
+  +'<button data-note="-1" aria-label="Previous note">◀</button><button data-note="1" aria-label="Next note">▶</button><span class="sep"></span>'
+  +'<button data-nudge="-5" aria-label="Slower">−5</button><button class="go" data-play="listen" data-label="Listen">Listen</button><button data-play="loop" data-label="Loop">Loop</button><button data-nudge="5" aria-label="Faster">+5</button>'
+  +(standList.length>1?'<span class="sep"></span><button data-sdrill="1" aria-label="Next drill">Drill ▶</button>':'')+'</div></div>';
+ ov.classList.add('on');document.body.classList.add('standing');
+ const c=ov.querySelector('[data-inst="stand"]');CS.stand={ns:seq(x),cur:0};setSpd('stand',speed||startSpeed(x));lastInst='stand';
+ requestAnimationFrame(()=>drawHand('stand',0));
+ try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>{wake=w}).catch(()=>{})}catch(e){}}
+function closeStand(){stopPlay();$('#stand').classList.remove('on');$('#stand').innerHTML='';document.body.classList.remove('standing');delete CS.stand;if(lastInst==='stand')lastInst=null;
+ try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}try{wake&&wake.release()}catch(e){}wake=null}
+const standRO=new ResizeObserver(()=>{if(CS.stand)drawHand('stand',CS.stand.cur,true)});standRO.observe($('#stand'));
+$('#stand').addEventListener('click',e=>{if(e.target.closest('[data-close]')){closeStand();return}const d=e.target.closest('[data-sdrill]');if(d){const n=standList.length;standPos=(standPos+ +d.dataset.sdrill+n)%n;openStand(standList[standPos],null,standList)}});
+$('#standDay').addEventListener('click',()=>{const L=lessonFor(day),ids=L.blocks.map(b=>b[2]);openStand(ids[1]||ids[0],spd.L1,ids)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CS.stand){closeStand();return}});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea')||!lastInst||e.metaKey||e.ctrlKey)return;const c=document.querySelector('[data-inst="'+lastInst+'"]');if(!c)return;
  if(e.code==='Space'){e.preventDefault();if(pb&&pb.inst===lastInst)stopPlay();else playItem(lastInst,true)}
  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();setSpd(lastInst,spd[lastInst]+(e.key==='ArrowUp'?5:-5))}});
