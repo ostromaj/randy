@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rhoads Picking Lab</title>
-<meta name="claude:search" content="A 30-day, 10-minutes-a-day guitar course for faster alternate picking aimed at 80s metal rock solos: tremolo bursts, pentatonic triplets, pull-off sextuplets, open-string pull-offs, trills and chromatic runs, all as original tab. Each drill plays back with a plucked-string synth and highlights the tab as it goes. Includes a metronome, a daily checklist with streak, a speed ladder and curated lesson links, on a black-and-white polka-dot stage look with a metal display font.">
+<meta name="claude:search" content="A 30-day, 10-minutes-a-day guitar course for faster alternate picking aimed at 80s metal rock solos: tremolo bursts, pentatonic triplets, pull-off sextuplets, open-string pull-offs, trills and chromatic runs, all as original tab. Each drill plays back with a plucked-string synth, highlights the tab, and shows a cartoon fretting hand moving on a fretboard, with finger numbers under every note. Includes a metronome, a daily checklist with streak, a speed ladder and curated lesson links, on a black-and-white polka-dot stage look with a metal display font.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Archivo+Black&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -153,6 +153,20 @@ input[type=range]{width:100%;accent-color:#ff4057;height:44px}
 #sessBar button{background:#1c1a1a;color:var(--bone);border-color:#4a4444}
 body.tab0 pre.tab{font-size:12.5px}body.tab2 pre.tab{font-size:18px}
 pre.tab .cr{color:#8f8780}pre.tab .pr{color:#ff8a99}
+pre.tab span[data-i]{cursor:pointer}
+pre.tab .flb{color:#8f8780}pre.tab .fr{font-weight:700}
+.f1{color:#5cb8ff}.f2{color:#6fe08a}.f3{color:#ffc94a}.f4{color:#ff7aa0}.fT{color:#ff4057}.f0{color:#bdb5ae}
+pre.tab .hit.fr{color:#14040a}
+.neck{margin-top:10px;background:#0b0b0b;border-radius:12px;padding:8px 8px 10px;color:#efe9df}
+.neck svg{display:block;width:100%;height:178px}
+.nk-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:4px 6px 0;font-size:14px}
+.nk-info{font-weight:700;min-height:1.4em}
+.nk-key{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#bdb5ae}
+.nk-key b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#0b0b0b;font-size:12px;margin-right:3px}
+.neck .tip{transform-box:fill-box;transform-origin:center;animation:press .18s ease-out}
+@keyframes press{from{transform:scale(1.45)}to{transform:scale(1)}}
+.neck .ring{animation:ring .35s ease-out}
+@keyframes ring{0%{stroke-width:4}100%{stroke-width:var(--sw)}}
 </style>
 <section class="band" id="lesson">
  <div class="wrap">
@@ -169,7 +183,7 @@ pre.tab .cr{color:#8f8780}pre.tab .pr{color:#ff8a99}
    <button class="go" id="sessBtn">Start 10-min session</button>
    <label class="tg"><input type="checkbox" id="countIn"> Count-in before playback</label>
    <span class="tg">Tab size <button data-size="0" aria-label="Small tab">S</button><button data-size="1" aria-label="Medium tab">M</button><button data-size="2" aria-label="Large tab">L</button></span>
-   <details class="legend-box"><summary>How to read the tab</summary><p>Six lines are the strings, high e on top. Numbers are frets. Under each note, the first row counts the beat (1 e &amp; a for 16ths, 1 &amp; a for triplets) and the second shows the pick stroke: ↓ down, ↑ up, T tap with the pick edge, blank means hammer-on or pull-off. h = hammer-on, p = pull-off, t = tap and pull off, ~ = vibrato, &lt;12&gt; = harmonic. Keys: <b>space</b> plays or stops the last tab you used, <b>↑ ↓</b> change its speed by 5.</p></details>
+   <details class="legend-box"><summary>How to read the tab</summary><p>Six lines are the strings, high e on top. Numbers are frets. Under each note, one row counts the beat (1 e &amp; a for 16ths, 1 &amp; a for triplets) and the next shows the pick stroke: ↓ down, ↑ up, T tap with the pick edge, blank means hammer-on or pull-off. The <b>F</b> row right under the strings is your fretting-hand finger: 1 index, 2 middle, 3 ring, 4 pinky, 0 open string, T pick-hand tap. The fretboard under each tab shows your hand moving with the music; tap any note, or use ◀ Note ▶, to freeze on a shape. h = hammer-on, p = pull-off, t = tap and pull off, ~ = vibrato, &lt;12&gt; = harmonic. Keys: <b>space</b> plays or stops the last tab you used, <b>↑ ↓</b> change its speed by 5.</p></details>
   </div>
   <div class="dtip" id="dtip"></div>
   <div id="blocks"></div>
@@ -411,11 +425,11 @@ const EX=[
  {id:'d5',name:'Open-string pull-offs',sub:4,start:90,goal:150,
   why:'He used open strings to make fills sound impossibly fast, like the fills in Crazy Train. Pulling off to the open e gives you a pedal tone for free.',
   how:['Pick the fretted note and pull off to the open string.','Pull slightly downward so the open string really rings.','Mute the B string with the underside of your fretting finger.'],
-  t:'e12p e0 e10p e0 e8p e0 e7p e0 | e8p e0 e10p e0 e12p e0 e13p e0'},
+  t:'e12p:3 e0 e10p:1 e0 e8p:2 e0 e7p:1 e0 | e8p:2 e0 e10p:4 e0 e12p:3 e0 e13p:4 e0'},
  {id:'d6',name:'Three-note groups',sub:3,start:100,goal:160,
   why:'This is how Randy taught scales to his students: three-note groups up and down the neck. It turns a scale into a solo phrase.',
   how:['A minor, three notes per string from the 5th fret.','Each triplet starts one scale step higher than the last.','Play it picked, then with hammer-ons. He often chose legato for a smoother sound.'],
-  t:'E5 E7 E8 E7 E8 A5 E8 A5 A7 A5 A7 A8 | A7 A8 D5 A8 D5 D7 D5 D7 D9 D7 D9 G5'},
+  t:'E5 E7 E8 E7 E8 A5 E8 A5 A7 A5 A7 A8 | A7 A8 D5 A8 D5 D7 D5 D7 D9:4 D7 D9:4 G5:1'},
  {id:'d7',name:'Trill endurance',sub:4,start:100,goal:160,
   why:'Classical-style trills, two notes in rapid alternation, are all over his solos. They build fretting-hand speed so it can keep up with the pick.',
   how:['Pick the first note only; the rest are hammer-ons and pull-offs.','Bar 1: index and middle. Bar 2: index and ring. Bar 3: up high on the e string.','30 seconds per bar. Stop at the first burn.'],
@@ -431,7 +445,7 @@ const EX=[
 ];
 const ETUDE={id:'etude',name:'Étude: Polka Dot Express',sub:4,start:70,goal:110,
  why:'The whole course as one solo. Each bar is a drill you already know.',how:['Learn it two bars at a time with the bar loop.','Use Climb to walk the tempo up while you play along.','Record the full thing on day 30.'],
- t:rep(8,'e17')+' '+rep(4,'e15')+' '+rep(4,'e12')+' | e8 e5 B8 B5 G7 G5 D7 D5 A7 A5 E8 E5 | e8p e5 B8 B8p B5 G7 G7p G5 D7 D7p D5 A7 | e12p e0 e10p e0 e8p e0 e7p e0 e8p e0 e10p e0 e12p e0 e13p e0 | e8 e7 e6 e5 B8 B7 B6 B5 | G7h G9p G7h G9p G7h G9p G7h G9 | e17~',
+ t:rep(8,'e17')+' '+rep(4,'e15')+' '+rep(4,'e12')+' | e8 e5 B8 B5 G7 G5 D7 D5 A7 A5 E8 E5 | e8p e5 B8 B8p B5 G7 G7p G5 D7 D7p D5 A7 | e12p:3 e0 e10p:1 e0 e8p:2 e0 e7p:1 e0 e8p:2 e0 e10p:4 e0 e12p:3 e0 e13p:4 e0 | e8 e7 e6 e5 B8 B7 B6 B5 | G7h:1 G9p:3 G7h:1 G9p:3 G7h:1 G9p:3 G7h:1 G9:3 | e17~:3',
  subs:[4,3,6,4,4,4,4]};
 const SONGS='https://www.songsterr.com/a/wsa/';
 const BLIZ={label:'Blizzard of Ozz tab book',url:'https://www.halleonard.com/product/2500348/ozzy-osbourne-blizzard-of-ozz'};
@@ -440,28 +454,28 @@ const SOLOS=[
  {id:'crazy',song:'Crazy Train',chips:['Blizzard of Ozz, 1980','Standard tuning','F# minor','.009–.042 strings'],
   inside:['Opens with a pick-tapped arpeggio pattern: a double tap and pull-off, shifting between F# minor and D major shapes.','Mixes F# natural minor (Aeolian) with the blues scale.','Lightning-fast fills that pull off to open strings.','Legato runs, trills and tremolo picking.','A fast chromatic climb he played with a pick slide, and admitted sometimes sounded sloppy live.'],
   prep:['d5','d4','d7','d9'],tab:{label:'Real solo on Songsterr',url:SONGS+'ozzy-osbourne-crazy-train-solo-tab-s61178t2'},book:BLIZ,
-  lick:{name:'Tapped triads in F# minor',sub:6,start:60,goal:110,t:'e14t e9p e5 e14t e9p e5 e14t e9p e5 e14t e9p e5 | e17t e14p e10 e17t e14p e10 e17t e14p e10 e17t e14p e10',
+  lick:{name:'Tapped triads in F# minor',sub:6,start:60,goal:110,t:'e14t e9p:4 e5:1 e14t e9p:4 e5:1 e14t e9p:4 e5:1 e14t e9p:4 e5:1 | e17t e14p:4 e10:1 e17t e14p:4 e10:1 e17t e14p:4 e10:1 e17t e14p:4 e10:1',
    why:'Original lick. Tap the high note with the edge of your pick, pull off to the fretted notes.',how:['Fret 5 with your index and 9 with your pinky; the pick taps 14.','Then shift: index 10, pinky 14, tap 17. F# minor to D major.','Pull off slightly sideways so each note speaks.']}},
  {id:'crowley',song:'Mr. Crowley',chips:['Blizzard of Ozz, 1980','Standard tuning','D minor','Three solos'],
   inside:['Three-note-per-string runs in D natural and harmonic minor with double hammer-ons and pull-offs.','Rapid triad arpeggios that land on chord tones.','Chromatic passages played with strict alternate picking.','A six-note pentatonic lick in sextuplets that trips up a lot of players.','An extended lead break over a classical cycle-of-4ths progression.'],
   prep:['d6','d4','d7','d8'],tab:{label:'Real solos on Songsterr',url:SONGS+'ozzy-osbourne-mr-crowley-tab-s22027t2'},book:BLIZ,
-  lick:{name:'D harmonic minor legato',sub:6,start:60,goal:110,t:'B10h B11h B14 e10h e12h e13 | e13p e12p e10 B14p B11p B10 | G7 B6 e5 B6 G7 B6',
+  lick:{name:'D harmonic minor legato',sub:6,start:60,goal:110,t:'B10h:1 B11h:2 B14:4 e10h:1 e12h:3 e13:4 | e13p:4 e12p:3 e10:1 B14p:4 B11p:2 B10:1 | G7:3 B6:2 e5:1 B6:2 G7:3 B6:2',
    why:'Original lick. That C# at the B string\'s 14th fret is the harmonic minor note that makes it sound like him.',how:['Pick only the first note on each string; hammer the rest.','Bar 2 comes back down with pull-offs.','Bar 3 is a D minor triad, picked. Keep it even.']}},
  {id:'otm',song:'Over the Mountain',chips:['Diary of a Madman, 1981','Half step down','E minor shapes','.010–.046 strings'],
   inside:['A double-tracked, baroque-sounding 16th-note melody.','Funky R&B double-stops in the same song.','Unaccompanied breaks: he said the first lick is in E minor and very close to harmonic minor.','Fast sextuplet pull-off groups and tapped harmonics.'],
   prep:['d2','d4','d6'],tab:{label:'Real solo on Songsterr',url:SONGS+'ozzy-osbourne-over-the-mountain-solo-tab-s15744t3'},book:DIARY,
-  lick:{name:'Baroque 16ths in E minor',sub:4,start:80,goal:140,t:'e12 e11 e12 B12 e15 e14 e15 e12 | e17 e15 e14 e15 e12 e11 e12 B12',
+  lick:{name:'Baroque 16ths in E minor',sub:4,start:80,goal:140,t:'e12:2 e11:1 e12:2 B12:2 e15:4 e14:3 e15:4 e12:1 | e17:4 e15:2 e14:1 e15:2 e12:2 e11:1 e12:2 B12:2',
    why:'Original lick. A baroque-style turn around E with the D# from harmonic minor, all picked.',how:['Every note picked, follow the arrows.','Keep it machine-steady: this style lives on even 16ths.','Tune down a half step if you want to play it with the record.']}},
  {id:'diary',song:'Diary of a Madman',chips:['Diary of a Madman, 1981','Half step down','Classical intro','Fingerstyle + heavy'],
   inside:['The acoustic intro grew out of a classical piece his teacher gave him on tour, per bassist Bob Daisley.','Guitar World compares its arpeggios to a modern classical étude by Leo Brouwer.','The song swings between fingerpicked classical guitar and heavy power-chord riffs.','Many fans and players call it the clearest picture of his classical side.'],
   prep:['d6','d7'],tab:{label:'Real solo on Songsterr',url:SONGS+'ozzy-osbourne-diary-of-a-madman-solo-tab-s22466'},book:DIARY,
-  lick:{name:'Classical arpeggios, fingerstyle',sub:3,start:60,goal:110,t:'A0 D2 G2 B1 G2 D2 | E0 D2 G1 B0 G1 D2 | D0 G2 B3 e1 B3 G2 | E0 G1 B0 e0 B0 G1',
+  lick:{name:'Classical arpeggios, fingerstyle',sub:3,start:60,goal:110,t:'A0 D2:2 G2:3 B1:1 G2:3 D2:2 | E0 D2:3 G1:1 B0 G1:1 D2:3 | D0 G2:2 B3:3 e1:1 B3:3 G2:2 | E0 G1:1 B0 e0 B0 G1:1',
    why:'Original pattern. Am, E, Dm, E: a dark classical move. A great unplugged warm-up.',how:['Use your fingers: thumb on the bass note, then index, middle, ring.','Let every note ring like a harp.','No pick? The arrows still show the order; ignore down/up here.']}},
  {id:'fha',song:'Flying High Again',chips:['Diary of a Madman, 1981','Half step down','A','Tapping section'],
   inside:['The famous tapping section is built from tapped triads that outline the chord changes.','He kept the same tap-and-pull shape and moved it to follow the progression.','A double-tap, pull-off, hammer-on sequence drives the climax.','In his 1982 clinic he walked through how to play it himself.'],
   prep:['d5','d7'],tab:{label:'Song on Songsterr',url:SONGS+'ozzy-osbourne-flying-high-again-tab-s14910t3'},book:DIARY,
-  lick:{name:'Moving tapped triads',sub:3,start:70,goal:120,t:'e15t e7h e12 e15t e7h e12 e15t e8h e12 e15t e8h e12 | e17t e10h e14 e17t e10h e14 e19t e12h e15 e19t e12h e15',
-   why:'Original lick. One shape follows Em, C, D, Em up the high e string.',how:['Tap, pull off to your index, hammer on with your ring or pinky.','Mute the other strings with your fretting-hand palm edge.','Move the whole hand as one unit at each chord change.']}},
+  lick:{name:'Moving tapped triads',sub:3,start:70,goal:120,t:'e19t e12h:1 e15:4 e19t e12h:1 e15:4 e20t e12h:1 e15:4 e20t e12h:1 e15:4 | e22t e14h:1 e17:3 e22t e14h:1 e17:3 e19t e12h:1 e15:4 e19t e12h:1 e15:4',
+   why:'Original lick. One tapping shape follows Em, C, D, Em up the high e string, and only the tap moves at first.',how:['Tap with the pick edge, pull off to your index, hammer on with your pinky or ring.','Em to C: the fretting hand stays put and only the tap moves up a fret.','Mute the other strings with the side of your fretting hand.']}},
  {id:'idk',song:"I Don't Know",chips:['Blizzard of Ozz, 1980','Standard tuning','Blues scale lead','Pick tapping'],
   inside:['The solo leans on the blues scale, high up the neck.','A series of pull-offs across almost all the strings.','He bends the B string and taps three frets higher with the edge of his pick.','A trill between the open G and the 3rd fret, and a shape that slides down chromatically.'],
   prep:['d3','d7','d8'],tab:{label:'Real solo on Songsterr',url:SONGS+'ozzy-osbourne-i-dont-know-solo-tab-s15953t1'},book:BLIZ,
@@ -490,14 +504,22 @@ function phaseOf(id){const p=PH.find(p=>p[3].includes(id));return p?'Days '+p[0]
 // tab model
 const CNT={1:{0:'#'},2:{0:'#',6:'&'},3:{0:'#',4:'&',8:'a'},4:{0:'#',3:'e',6:'&',9:'a'},6:{0:'#',6:'&'}};
 function seq(x){const bars=x.t.split('|').map(b=>b.trim().split(/\s+/).filter(Boolean)).filter(b=>b.length),out=[];
- bars.forEach((bar,bi)=>{const sb=(x.subs&&x.subs[bi])||x.sub;let pos=0,prev='',pk=0;bar.forEach(t=>{const n={b:bi,sb,pos};
-  if(t==='r'){n.rest=1;n.w=1}else{n.s=t[0];n.f=t.slice(1);n.w=n.f.length;const h=n.f.match(/<(\d+)>/);n.m=OPEN[n.s]+(h?(HARM[h[1]]||12):parseInt(n.f,10));n.leg=/[hpt]$/.test(prev);n.vib=/~/.test(n.f);n.tap=/t$/.test(n.f)}
+ bars.forEach((bar,bi)=>{const sb=(x.subs&&x.subs[bi])||x.sub;let pos=0,prev='',pk=0;bar.forEach(t0=>{const [t,fx]=t0.split(':'),n={b:bi,sb,pos};
+  if(t==='r'){n.rest=1;n.w=1}else{n.s=t[0];n.f=t.slice(1);n.w=n.f.length;n.fr=parseInt(n.f,10);if(fx)n.fx=+fx;const h=n.f.match(/<(\d+)>/);n.m=OPEN[n.s]+(h?(HARM[h[1]]||12):n.fr);n.leg=/[hpt]$/.test(prev);n.vib=/~/.test(n.f);n.tap=/t$/.test(n.f)}
   const c=(CNT[sb]||{})[pos%12];n.cl=c==='#'?String(Math.floor(pos/12)+1):(c||(sb===6?'.':''));
-  n.pk=n.rest?'':n.tap?'T':n.leg?'':(pk++%2?'↑':'↓');prev=n.rest?'':n.f;pos+=12/sb;out.push(n)})});return out}
+  n.pk=n.rest?'':n.tap?'T':n.leg?'':(pk++%2?'↑':'↓');prev=n.rest?'':n.f;pos+=12/sb;out.push(n)})});
+ fingers(out);return out}
+// fretting-hand fingers: explicit ":n" wins, otherwise keep one finger per fret and shift only when a note leaves the window
+function fingers(ns){const fr=ns.map((n,i)=>(!n.rest&&!n.tap&&n.fr>0)?i:-1).filter(i=>i>=0);let p=null;
+ fr.forEach((i,k)=>{const n=ns[i];
+  if(n.fx){if(p===null&&n.fx===4){const nn=ns[fr[k+1]];if(nn&&nn.fx===1&&n.fr-nn.fr===4)p=nn.fr}if(p===null||!(n.fr-p+1===n.fx||(n.fx===4&&n.fr-p===4)))p=Math.max(1,n.fr-n.fx+1);n.fg=String(n.fx)}
+  else{if(p===null||n.fr<p||n.fr>p+3){let lo=n.fr,hi=n.fr;for(let j=k+1;j<fr.length;j++){const f=ns[fr[j]];if(f.fx)break;const a=Math.min(lo,f.fr),b=Math.max(hi,f.fr);if(b-a>3)break;lo=a;hi=b}p=Math.max(1,lo)}n.fg=String(n.fr-p+1)}
+  n.p=p});
+ let nx=null;for(let i=ns.length-1;i>=0;i--){if(ns[i].p)nx=ns[i].p;else ns[i].p=nx}let last=null;ns.forEach(n=>{if(n.p)last=n.p;else n.p=last||1;if(!n.fg)n.fg=n.rest?'':n.tap?'T':n.fr===0?'0':''})}
 function tabHTML(x){const ns=seq(x),nb=ns.length?ns[ns.length-1].b+1:0,sys=[];
- for(let b0=0;b0<nb;b0+=2){const rows=S.map(s=>s+'|');let cr='  ',pr='  ';
-  for(let b=b0;b<Math.min(nb,b0+2);b++){ns.forEach((n,i)=>{if(n.b!==b)return;S.forEach((s,k)=>{const txt=(n.s===s)?n.f:'-'.repeat(n.w);rows[k]+='<span data-i="'+i+'">-'+esc(txt)+'</span>'});const pad=v=>(' '+v).padEnd(n.w+1).slice(0,n.w+1);cr+='<span data-i="'+i+'" class="cr">'+esc(pad(n.cl))+'</span>';pr+='<span data-i="'+i+'" class="pr">'+esc(pad(n.pk))+'</span>'});rows.forEach((r,k)=>{rows[k]=r+'-|'});cr+='  ';pr+='  '}
-  sys.push(rows.join('\n')+'\n'+cr+'\n'+pr)}
+ for(let b0=0;b0<nb;b0+=2){const rows=S.map(s=>s+'|');let fg='<span class="flb">F </span>',cr='  ',pr='  ';
+  for(let b=b0;b<Math.min(nb,b0+2);b++){ns.forEach((n,i)=>{if(n.b!==b)return;S.forEach((s,k)=>{const txt=(n.s===s)?n.f:'-'.repeat(n.w);rows[k]+='<span data-i="'+i+'">-'+esc(txt)+'</span>'});const pad=v=>(' '+v).padEnd(n.w+1).slice(0,n.w+1);fg+='<span data-i="'+i+'" class="fr f'+(n.fg||'x')+'">'+esc(pad(n.fg))+'</span>';cr+='<span data-i="'+i+'" class="cr">'+esc(pad(n.cl))+'</span>';pr+='<span data-i="'+i+'" class="pr">'+esc(pad(n.pk))+'</span>'});rows.forEach((r,k)=>{rows[k]=r+'-|'});fg+='  ';cr+='  ';pr+='  '}
+  sys.push(rows.join('\n')+'\n'+fg+'\n'+cr+'\n'+pr)}
  return {html:'<pre class="tab">'+sys.join('\n\n')+'</pre>',bars:nb}}
 // audio
 let ac=null,filt=null;const cache={};
@@ -537,16 +559,43 @@ function playItem(inst,loop,btn){const card=document.querySelector('[data-inst="
   const i=idx[p.k],n=all[i],d=60/spd[inst]/n.sb,t=p.next;
   if(n.pos%12===0)click(t,n.pos===0?2:1,.4);
   if(!n.rest){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=pluck(n.m);g.gain.setValueAtTime(n.leg?.22:n.tap?.3:.34,t);g.gain.setTargetAtTime(0,t+(n.vib?1.1:d*.92),.025);s.connect(g);g.connect(filt);s.start(t);s.stop(t+(n.vib?1.35:d+.25));p.srcs.push(s);if(p.srcs.length>64)p.srcs.splice(0,32)}
-  p.timers.push(setTimeout(()=>{pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'))},Math.max(0,(t-ac.currentTime)*1000)));
+  p.timers.push(setTimeout(()=>{pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'));drawHand(inst,i)},Math.max(0,(t-ac.currentTime)*1000)));
   if(p.timers.length>200)p.timers.splice(0,100);
   p.next+=d;p.k++}};
  pb.iv=setInterval(pump,25);pump()}
 // cards
 function hist(x){const h=(log[x.id]||[]).slice(-4).reverse();return h.length?'Recent: '+h.map(e=>e.bpm+' on '+e.d).join(', '):'No tempos logged yet.'}
 function panel(x){const T=tabHTML(x),bars=T.bars>1?'<label class="tg" style="min-height:44px">Loop <select data-bars aria-label="Which bars to play"><option value="all">all bars</option>'+Array.from({length:T.bars},(_,i)=>'<option value="'+i+'">bar '+(i+1)+'</option>').join('')+'</select></label>':'';
- return T.html+'<div class="spd"><div class="top2"><span><output>'+startSpeed(x)+'</output> BPM playback</span><small></small></div><input type="range" min="40" max="240" value="'+startSpeed(x)+'" data-spd aria-label="Playback speed for '+esc(x.name)+'"><div class="row"><button data-nudge="-5">−5</button><button data-nudge="-1">−1</button><button data-nudge="1">+1</button><button data-nudge="5">+5</button><button data-preset="start">Start '+x.start+'</button><button data-preset="best">My best</button><button data-preset="goal">Goal '+x.goal+'</button></div><div class="row">'+bars+'<label class="cl"><input type="checkbox"> Climb +2 each loop</label></div></div><div class="ctl"><button class="go" data-play="listen" data-label="Listen">Listen</button><button data-play="loop" data-label="Loop">Loop</button><button data-set>Send to metronome</button></div>'+(LADDER.includes(x)?'<div class="ctl"><input type="number" inputmode="numeric" min="30" max="300" placeholder="BPM" aria-label="Best clean BPM for '+esc(x.name)+'"><button data-log>Log clean BPM</button></div><div class="hist" data-h="'+x.id+'">'+esc(hist(x))+'</div>':'')}
+ return T.html+'<div class="neck"><svg role="img" aria-label="Fretting hand on the fretboard"></svg><div class="nk-row"><span class="nk-info"></span><span class="nk-key"><span><b style="background:#5cb8ff">1</b>index</span><span><b style="background:#6fe08a">2</b>middle</span><span><b style="background:#ffc94a">3</b>ring</span><span><b style="background:#ff7aa0">4</b>pinky</span><span><b style="background:#ff4057">T</b>pick taps</span></span></div><div class="row" style="padding:6px 6px 0"><button data-note="-1" aria-label="Previous note">◀ Note</button><button data-note="1" aria-label="Next note">Note ▶</button><span style="font-size:13px;color:#bdb5ae">or tap any note in the tab</span></div></div><div class="spd"><div class="top2"><span><output>'+startSpeed(x)+'</output> BPM playback</span><small></small></div><input type="range" min="40" max="240" value="'+startSpeed(x)+'" data-spd aria-label="Playback speed for '+esc(x.name)+'"><div class="row"><button data-nudge="-5">−5</button><button data-nudge="-1">−1</button><button data-nudge="1">+1</button><button data-nudge="5">+5</button><button data-preset="start">Start '+x.start+'</button><button data-preset="best">My best</button><button data-preset="goal">Goal '+x.goal+'</button></div><div class="row">'+bars+'<label class="cl"><input type="checkbox"> Climb +2 each loop</label></div></div><div class="ctl"><button class="go" data-play="listen" data-label="Listen">Listen</button><button data-play="loop" data-label="Loop">Loop</button><button data-set>Send to metronome</button></div>'+(LADDER.includes(x)?'<div class="ctl"><input type="number" inputmode="numeric" min="30" max="300" placeholder="BPM" aria-label="Best clean BPM for '+esc(x.name)+'"><button data-log>Log clean BPM</button></div><div class="hist" data-h="'+x.id+'">'+esc(hist(x))+'</div>':'')}
 function card(x,inst,tag,id){return '<article class="ex"'+(id?' id="'+id+'"':'')+' data-inst="'+inst+'" data-drill="'+x.id+'"><div><span class="tag">'+tag+'</span><h3>'+esc(x.name)+'</h3><p>'+x.why+'</p><ul>'+x.how.map(h=>'<li>'+h+'</li>').join('')+'</ul><div class="meta">Start <b>'+x.start+' BPM</b> Goal <b>'+x.goal+' BPM</b> Click <b>'+(x.subs?'changes by bar':SUBS.find(s=>s[0]===x.sub)[1])+'</b></div></div><div>'+panel(x)+'</div></article>'}
-function initCards(root){root.querySelectorAll('[data-inst]').forEach(c=>setSpd(c.dataset.inst,startSpeed(byId(c.dataset.drill))))}
+const CS={};
+function initCards(root){root.querySelectorAll('[data-inst]').forEach(c=>{const inst=c.dataset.inst,x=byId(c.dataset.drill);setSpd(inst,startSpeed(x));CS[inst]={ns:seq(x),cur:0};const nk=c.querySelector('.neck');if(nk){neckRO.observe(nk);drawHand(inst,0)}})}
+const neckRO=new ResizeObserver(es=>es.forEach(e=>{const c=e.target.closest('[data-inst]');if(c&&CS[c.dataset.inst])drawHand(c.dataset.inst,CS[c.dataset.inst].cur,true)}));
+function showNote(inst,i){const c=document.querySelector('[data-inst="'+inst+'"]'),pre=c.querySelector('pre.tab'),n=CS[inst].ns[i];pre.querySelectorAll('.hit').forEach(y=>y.classList.remove('hit'));pre.querySelectorAll('[data-i="'+i+'"]').forEach(y=>y.classList.add('hit'));drawHand(inst,i);
+ if(n&&!n.rest){try{getAC();const t=ac.currentTime+.02,src=ac.createBufferSource(),g=ac.createGain();src.buffer=pluck(n.m);g.gain.setValueAtTime(.34,t);g.gain.setTargetAtTime(0,t+.6,.08);src.connect(g);g.connect(filt);src.start(t);src.stop(t+1.2)}catch(e){}}}
+const FC={1:'#5cb8ff',2:'#6fe08a',3:'#ffc94a',4:'#ff7aa0'},FN={1:'index',2:'middle',3:'ring',4:'pinky'},SN={e:'high e',B:'B',G:'G',D:'D',A:'A',E:'low E'};
+function drawHand(inst,i,quiet){const c=document.querySelector('[data-inst="'+inst+'"]'),st=CS[inst];if(!c||!st||!st.ns.length)return;i=Math.max(0,Math.min(st.ns.length-1,i));
+ let k=i;while(st.ns[k]&&st.ns[k].rest&&k>0)k--;st.cur=i;const n=st.ns[k],svg=c.querySelector('.neck svg');if(!svg||!n)return;
+ const W=svg.clientWidth||600,H=178,L=30,Rm=10,top=48,nh=92,bot=top+nh,p=n.p||1;
+ let s0=Math.max(0,p-1),nF=W<440?5:6;if(n.tap&&n.fr>s0+nF)nF=Math.min(12,n.fr-s0+1);const fw=(W-L-Rm)/nF,X=f=>L+(f-s0)*fw,NX=f=>f===0?L-11:X(f)-fw*.4,sy=k=>top+9+k*((nh-18)/5),SY=s=>sy(S.indexOf(s));
+ let o='<defs><linearGradient id="wd'+inst+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2416"/><stop offset="1" stop-color="#22140c"/></linearGradient><linearGradient id="sk'+inst+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c3a0"/><stop offset="1" stop-color="#d9946c"/></linearGradient></defs>';
+ // thumb peeks out behind the neck on the low E side
+ o+='<ellipse cx="'+(X(p)+fw*.3)+'" cy="'+(bot+3)+'" rx="'+Math.min(26,fw*.55)+'" ry="13" fill="url(#sk'+inst+')" opacity=".9"/>';
+ o+='<rect x="'+(s0===0?L:L-6)+'" y="'+top+'" width="'+(W-L-Rm+(s0===0?0:6))+'" height="'+nh+'" rx="3" fill="url(#wd'+inst+')"/>';
+ for(let f=s0+1;f<=s0+nF;f++){const cx=X(f)-fw/2,cy=top+nh/2;if([3,5,7,9,15,17,19,21].includes(f))o+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#e9dcc6" opacity=".55"/>';if(f===12||f===24)o+='<circle cx="'+cx+'" cy="'+(cy-20)+'" r="5" fill="#e9dcc6" opacity=".55"/><circle cx="'+cx+'" cy="'+(cy+20)+'" r="5" fill="#e9dcc6" opacity=".55"/>';o+='<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="'+(f===n.fr?'#fff':'#8f8780')+'" font-weight="'+(f===n.fr?700:400)+'">'+f+'</text>'}
+ for(let f=s0;f<=s0+nF;f++)o+='<rect x="'+(X(f)-(f===0?3:1))+'" y="'+top+'" width="'+(f===0?6:2)+'" height="'+nh+'" fill="'+(f===0?'#efe6d4':'#b8b2aa')+'"/>';
+ S.forEach((s,k)=>{const on=!n.rest&&n.s===s,sw=.8+k*.35;o+='<line'+(on&&!quiet?' class="ring"':'')+' style="--sw:'+sw+'px" x1="'+(L-16)+'" x2="'+(W-Rm)+'" y1="'+sy(k)+'" y2="'+sy(k)+'" stroke="'+(on?'#ff4057':'#d9d2c6')+'" stroke-width="'+sw+'"/><text x="6" y="'+(sy(k)+4)+'" font-size="12" fill="'+(on?'#ff8a99':'#8f8780')+'" font-family="JetBrains Mono,monospace">'+s+'</text>'});
+ // hand: palm above the neck (treble side), fingers reach down to the strings
+ const fx=j=>NX(p+j-1),fwid=Math.max(9,Math.min(20,fw*.5)),pressed=(!n.rest&&!n.tap&&n.fr>0)?+n.fg:0;
+ o+='<g opacity="'+(n.rest?.55:1)+'"><rect x="'+(fx(1)-fwid)+'" y="-30" width="'+(fx(4)-fx(1)+fwid*2)+'" height="'+(top-8+30)+'" rx="'+fwid+'" fill="url(#sk'+inst+')"/>';
+ for(let j=1;j<=4;j++){const on=j===pressed,x=on?NX(n.fr):fx(j),ty=on?SY(n.s):top-4;o+='<rect x="'+(x-fwid/2)+'" y="'+(top-22)+'" width="'+fwid+'" height="'+(ty-(top-22))+'" rx="'+fwid/2+'" fill="url(#sk'+inst+')" stroke="#b9764f" stroke-width="1"/>';
+  o+='<g'+(on&&!quiet?' class="tip"':'')+'><circle cx="'+x+'" cy="'+ty+'" r="'+(on?10:7)+'" fill="'+(on?FC[j]:'#e7b08b')+'" stroke="'+(on?'#fff':'#b9764f')+'" stroke-width="'+(on?2:1)+'"/><text x="'+x+'" y="'+(ty+4)+'" text-anchor="middle" font-size="'+(on?12:10)+'" font-weight="700" fill="#14040a">'+j+'</text></g>'}
+ o+='</g>';
+ if(!n.rest&&n.fr===0)o+='<g'+(quiet?'':' class="tip"')+'><circle cx="'+(L-11)+'" cy="'+SY(n.s)+'" r="9" fill="#0b0b0b" stroke="#fff" stroke-width="2"/><text x="'+(L-11)+'" y="'+(SY(n.s)+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">0</text></g>';
+ if(n.tap){const x=NX(n.fr),y=SY(n.s);o+='<g'+(quiet?'':' class="tip"')+'><path d="M'+(x-11)+' '+(y-30)+'h22l-11 20z" fill="#ff4057"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="#ff4057" stroke="#fff" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">T</text></g>'}
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=o;
+ const info=n.rest?'Rest':n.tap?'Tap '+SN[n.s]+' string, fret '+n.fr+' with the pick edge. Fretting hand stays at fret '+p+'.':n.fr===0?'Open '+SN[n.s]+' string. Hand stays at fret '+p+'.':'Finger '+n.fg+' ('+FN[n.fg]+') on the '+SN[n.s]+' string, fret '+n.fr+(n.leg?' (hammer/pull, no pick)':'')+'. Index sits at fret '+p+'.';
+ c.querySelector('.nk-info').textContent=info}
 $('#exList').innerHTML=EX.map((x,i)=>card(x,'lib-'+x.id,phaseOf(x.id)+'<span>Drill '+(i+1)+'</span>','lib-'+x.id)).join('');
 $('#etudeBox').innerHTML='<div data-inst="et" data-drill="etude">'+panel(ETUDE)+'</div>';
 $('#spots').innerHTML=SOLOS.map(s=>{const x=s.lick;return '<article class="spot" id="sp-'+s.id+'"><div><h3>'+esc(s.song)+'</h3><div class="chips">'+s.chips.map(c=>'<span>'+esc(c)+'</span>').join('')+'</div><b>What\'s inside the solo</b><ul>'+s.inside.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul><div class="prep"><b>Get ready with:</b>'+s.prep.map(id=>'<a href="#lib-'+id+'">Drill '+dname(id)+'</a>').join('')+'</div><div class="real"><a href="'+s.tab.url+'" target="_blank" rel="noopener">'+esc(s.tab.label)+' ↗</a><a class="alt" href="'+s.book.url+'" target="_blank" rel="noopener">'+esc(s.book.label)+' ↗</a></div></div><div data-inst="sp-'+s.id+'" data-drill="'+x.id+'"><p class="lk">In the style of '+esc(s.song)+'</p><p class="lkh">'+esc(x.name)+'</p><p>'+x.why+'</p><ul>'+x.how.map(h=>'<li>'+h+'</li>').join('')+'</ul>'+panel(x)+'</div></article>'}).join('');
@@ -554,7 +603,10 @@ initCards(document);
 document.addEventListener('input',e=>{const r=e.target.closest('[data-spd]');if(r){const inst=r.closest('[data-inst]').dataset.inst;lastInst=inst;setSpd(inst,+r.value)}});
 document.addEventListener('change',e=>{const b=e.target.closest('select[data-bars]');if(b&&pb&&pb.inst===b.closest('[data-inst]').dataset.inst){const inst=pb.inst,loop=pb.loop;stopPlay();playItem(inst,loop)}});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#lib-"]');if(a){e.preventDefault();$('#library details').open=true;const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
- const c=e.target.closest('[data-inst]');if(!c)return;const inst=c.dataset.inst,x=byId(c.dataset.drill),b=e.target.closest('button');if(!b)return;lastInst=inst;
+ const c=e.target.closest('[data-inst]');if(!c)return;const inst=c.dataset.inst,x=byId(c.dataset.drill),b=e.target.closest('button');
+ const sp=e.target.closest('pre.tab span[data-i]');if(sp){lastInst=inst;if(pb&&pb.inst===inst)stopPlay();showNote(inst,+sp.dataset.i);return}
+ if(!b)return;lastInst=inst;
+ if(b.dataset.note){if(pb&&pb.inst===inst)stopPlay();const st2=CS[inst];let i=st2.cur+ +b.dataset.note;const N=st2.ns.length;i=(i+N)%N;while(st2.ns[i].rest&&N>1)i=(i+ +b.dataset.note+N)%N;showNote(inst,i);return}
  if(b.dataset.nudge)setSpd(inst,spd[inst]+ +b.dataset.nudge);
  if(b.dataset.preset)setSpd(inst,b.dataset.preset==='start'?x.start:b.dataset.preset==='goal'?x.goal:startSpeed(x));
  if(b.dataset.play)playItem(inst,b.dataset.play==='loop',b);
